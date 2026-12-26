@@ -30,6 +30,8 @@ h2{color:var(--navy);font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-sp
 .btn-p{background:var(--navy);color:#fff}.btn-p:hover{background:#0d2266}
 .btn-o{background:#fff;color:var(--navy);letter-spacing:.06em;font-size:15px}.btn-o:hover{background:var(--soft)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--navy);background:#e9f0fc;border:1px solid #d5e2f7;border-radius:999px;padding:5px 12px}
+.sec-chip{display:flex;justify-content:center;margin-bottom:16px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -95,11 +97,11 @@ header.flota .logo span{display:none}
 <style>
 .about{max-width:1090px;margin:0 auto;padding:0 16px 100px;text-align:center}
 .about h2{margin-bottom:24px}
-.about .lead{max-width:800px;margin:0 auto;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink)}
+.about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
 .steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
 .steps li{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:24px 20px 26px}
-.steps svg{width:40px;height:40px;display:block}
+.steps svg{width:44px;height:44px;display:block;padding:9px;border-radius:12px;background:#e9f0fc;box-sizing:border-box;width:52px;height:52px}
 .steps h3{font-size:19px;line-height:1.3;font-weight:700;color:#000;margin:14px 0 8px}
 .steps p{font-size:14px;line-height:20px;color:var(--gray)}
 .about .note{margin-top:40px;color:var(--gray)}
@@ -108,6 +110,7 @@ header.flota .logo span{display:none}
 @media (max-width:560px){.steps{grid-template-columns:1fr}.about .lead{font-size:16px;line-height:24px}}
 </style>
 <section class="about" id="que-es">
+  <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
   <ol class="steps">
@@ -148,6 +151,7 @@ header.flota .logo span{display:none}
 @media (max-width:800px){.who .cards{grid-template-columns:1fr;gap:24px;margin-top:32px}.who .card{min-height:0;padding:20px 24px 28px}}
 </style>
 <section class="who" id="beneficios">
+  <div class="sec-chip"><span class="chip">Para quién</span></div>
   <h2>¿Para quién es CUA?</h2>
   <div class="cards">
     <article class="card">
@@ -190,6 +194,7 @@ header.flota .logo span{display:none}
 </style>
 <section class="why">
   <div class="intro">
+    <div class="sec-chip"><span class="chip">Beneficios</span></div>
     <h2>¿Por qué elegir CUA?</h2>
     <p>¡Descubre más sobre la potencialidad de CUA!</p>
   </div>
@@ -216,51 +221,70 @@ header.flota .logo span{display:none}
 </section>
 
 <style>
-.feat{max-width:922px;margin:0 auto;padding:197px 16px 20px}
-.feat h2{margin-bottom:40px}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;min-height:500px}
-.row h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--navy);margin-bottom:16px}
-.row p{color:var(--gray)}
-.row img{width:100%;max-width:445px;margin:0 auto}
-.row.r .txt{order:2;text-align:right}
-@media (max-width:800px){.feat{padding-top:72px}.row{grid-template-columns:1fr;min-height:0;gap:16px;margin-bottom:48px}.row.r .txt{order:0;text-align:left}.row img{max-width:360px}}
+.feat{max-width:1150px;margin:0 auto;padding:160px 16px 40px}
+.feat h2{margin-bottom:48px}
+.row{position:sticky;top:104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px;margin-bottom:40px;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px rgba(19,44,125,.12);background:var(--tint,#eaf2fd)}
+.row .txt{background:#fff;margin:8px 0 8px 8px;border-radius:22px;padding:48px 44px;display:flex;flex-direction:column;justify-content:center}
+.row .txt .chip{align-self:flex-start;margin-bottom:22px}
+.row h3{font-size:clamp(26px,2.6vw,36px);line-height:1.15;letter-spacing:-.015em;font-weight:600;color:var(--navy);margin-bottom:18px}
+.row p{color:var(--gray);font-size:17px;line-height:1.6}
+.row .pic{display:flex;align-items:center;justify-content:center;padding:28px}
+.row img{width:100%;max-width:420px;height:auto;mix-blend-mode:multiply}
+.row:nth-child(1 of .row){--tint:linear-gradient(135deg,#eef4fd,#d6e6fb)}
+.row:nth-child(2 of .row){--tint:linear-gradient(135deg,#e8f1fd,#c9defa)}
+.row:nth-child(3 of .row){--tint:linear-gradient(135deg,#eaf0fb,#cfd9f3)}
+.row:nth-child(4 of .row){--tint:linear-gradient(135deg,#e6f3fb,#c6e3f5)}
+.row:nth-child(5 of .row){--tint:linear-gradient(135deg,#ecf0fa,#d3dbf1)}
+.row:nth-child(1 of .row){top:104px}.row:nth-child(2 of .row){top:116px}.row:nth-child(3 of .row){top:128px}.row:nth-child(4 of .row){top:140px}.row:nth-child(5 of .row){top:152px}
+@media (max-width:860px){
+  .feat{padding-top:72px}
+  .row{position:static;grid-template-columns:1fr;min-height:0;margin-bottom:24px}
+  .row .txt{margin:8px 8px 0;padding:28px 24px}
+  .row .pic{padding:20px}.row img{max-width:340px}
+}
 </style>
 <section class="feat">
+  <div class="sec-chip"><span class="chip">Funcionalidades</span></div>
   <h2>¿Qué nos permite CUA?</h2>
   <div class="row">
     <div class="txt">
+      <span class="chip">Informes</span>
       <h3>Emisión de informes detallados</h3>
       <p>Como propietario/gestor podrás conocer el historial del comportamiento de los futuros inquilinos, detallando las denuncias activas e incidentes, otorgando seguridad en el momento de alquilar.</p>
     </div>
-    <img src="assets/img/informes.webp" width="395" height="450" alt="Pantallas de solicitud de informe detallado" loading="lazy">
+    <div class="pic"><img src="assets/img/informes.webp" width="395" height="450" alt="Pantallas de solicitud de informe detallado" loading="lazy"></div>
   </div>
-  <div class="row r">
+  <div class="row">
     <div class="txt">
+      <span class="chip">Certificado</span>
       <h3>Generación de CUA</h3>
       <p>El <b>C</b>ertificado <b>Ú</b>nico de <b>A</b>lquiler es una herramienta que permite reforzar las relaciones entre inquilino-gestor-propietario, acompañando en el ciclo de vida completo del alquiler. El CUA otorga transparencia e integridad en el intercambio de información entre las partes, estableciendo validación del estado de la propiedad y contractuales, como también la posibilidad de accionar denuncias y agilizando la comunicación.</p>
     </div>
-    <img src="assets/img/certificados.webp" width="335" height="445" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy">
+    <div class="pic"><img src="assets/img/certificados.webp" width="335" height="445" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy"></div>
   </div>
   <div class="row">
     <div class="txt">
+      <span class="chip">Denuncias</span>
       <h3>Gestión de denuncias</h3>
       <p>La existencia de CUAs activos otorga a las partes la posibilidad de iniciar reclamos/denuncias, a través del registro de evidencia objetiva sobre el estado de la propiedad antes, durante y después del alquiler. Asimismo, se podrá involucrar a la administración de CUA para mediar conflictos que requieran mayor nivel de análisis.</p>
     </div>
-    <img src="assets/img/denuncias.webp" width="410" height="430" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy">
-  </div>
-  <div class="row r">
-    <div class="txt">
-      <h3>Delega la administración a las inmobiliarias</h3>
-      <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
-    </div>
-    <img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy">
+    <div class="pic"><img src="assets/img/denuncias.webp" width="410" height="430" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy"></div>
   </div>
   <div class="row">
     <div class="txt">
+      <span class="chip">Inmobiliarias</span>
+      <h3>Delega la administración a las inmobiliarias</h3>
+      <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
+    </div>
+    <div class="pic"><img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy"></div>
+  </div>
+  <div class="row">
+    <div class="txt">
+      <span class="chip">Avisos</span>
       <h3>Notificaciones</h3>
       <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
     </div>
-    <img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy">
+    <div class="pic"><img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy"></div>
   </div>
 </section>
 
@@ -298,7 +322,7 @@ header.flota .logo span{display:none}
   </div>
   <div class="tx">
     <div class="tabs"><span class="tab">ANDROID&nbsp;&nbsp;/&nbsp;&nbsp;IOS</span></div>
-    <p class="k">INSTALACIÓN</p>
+    <p class="k"><span class="chip">Instalación</span></p>
     <h2>¿Cómo instalo acceso a <b>CUA</b>?</h2>
     <p>Para utilizar la aplicación sólo necesitas ingresar al link: <a href="https://app.cua.ar">https://www.app.cua.ar</a>, <b>agregar CUA a la pantalla principal o al inicio, dependiendo el sistema operativo que tengas</b> y ya podes comenzar a gestionar tus alquileres. ¡Instalación rápida y fácil!</p>
     <p>¡Cuando quieras utilizarla te aparecerá como una aplicación más en tu dispositivo!</p>
@@ -321,6 +345,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .ans h4{margin:.8em 0 .2em;font-size:14px}
 </style>
 <section class="faq" id="faq">
+  <div class="sec-chip"><span class="chip">Preguntas</span></div>
   <h2>Preguntas frecuentes</h2>
   <div class="list">
         <details open><summary>¿Qué es un CUA?</summary><div class="ans">
@@ -450,6 +475,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .news{color:var(--navy);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;text-align:center;padding:115px 16px 85px}
 </style>
 <section class="contact" id="contacto">
+  <div class="sec-chip"><span class="chip">Contacto</span></div>
   <h2>Contactate con nosotros</h2>
   <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
   <form id="contact-form" novalidate>
@@ -535,13 +561,13 @@ form.addEventListener('submit',async e=>{
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     /* Capturas de "¿Qué nos permite CUA?": se acercan desde el costado y crecen */
-    .row img{animation:acercar linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
-    .row.r img{animation-name:acercar-izq}
-    .row .txt{animation:subir linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    .row .pic img{animation:acercar linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .row .txt{animation:subir linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
     /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
     /* Tarjetas */
     .card,.steps li{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    .steps svg,.steps h3{animation:encender linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
     /* Instalación: los tres celulares llegan escalonados */
     .acc .p1{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 0% cover 35%}
     .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
@@ -555,6 +581,7 @@ form.addEventListener('submit',async e=>{
 @keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
+@keyframes encender{from{filter:grayscale(1);opacity:.35}to{filter:none;opacity:1}}
 @keyframes tinta{from{color:#9aa6c4}to{color:var(--navy)}}
 @keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
 /* Alternativa sin scroll-driven animations */
@@ -566,7 +593,7 @@ form.addEventListener('submit',async e=>{
 {
   if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-io');
-    const els=document.querySelectorAll('.row img,.row .txt,.card,.steps li,.acc .art');
+    const els=document.querySelectorAll('.row,.card,.steps li,.acc .art');
     els.forEach(e=>e.classList.add('rv'));
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
     els.forEach(e=>io.observe(e));
