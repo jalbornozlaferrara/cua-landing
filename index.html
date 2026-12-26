@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUA · Certificado Único de Alquiler</title>
+<meta name="description" content="CUA es la solución digital para la gestión de garantías inmobiliarias: certificados de alquiler, informes detallados y gestión de denuncias en un solo lugar.">
+<meta property="og:title" content="CUA · Certificado Único de Alquiler">
+<meta property="og:description" content="Sé tu propia garantía a la hora de alquilar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14297a; --navy-2:#0f1f5e; --blue:#1b7fd8; --blue-soft:#eef4fd;
+  --ink:#1d2433; --muted:#5b6478; --line:#e3e8f2; --white:#fff;
+  --radius:14px; --shadow:0 10px 30px rgba(20,41,122,.08);
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.6;background:var(--white)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--navy);line-height:1.25;margin:0 0 .5em}
+h2{font-size:clamp(1.5rem,2.6vw,2rem);text-align:center}
+section{padding:80px 0}
+.btn{display:inline-block;padding:.65em 1.4em;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;border:1.5px solid var(--navy);transition:.2s;cursor:pointer;font-family:inherit}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-2)}
+.btn-ghost{background:#fff;color:var(--navy)}
+.btn-ghost:hover{background:var(--blue-soft)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font-size:1.9rem;letter-spacing:.12em;color:var(--navy);font-weight:700}
+.logo small{font-size:.62rem;color:var(--muted);margin-top:4px}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink);text-decoration:none;font-size:.95rem}
+.nav ul a:hover{color:var(--blue)}
+.nav .cta{display:flex;gap:10px}
+.menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy);cursor:pointer}
+
+/* Hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
+.hero h1{font-size:clamp(1.9rem,4vw,2.8rem)}
+.hero p.lead{color:var(--blue);font-size:1.15rem;margin:0 0 1.6em}
+.hero-img{position:relative}
+.hero-img::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:var(--blue-soft);z-index:-1}
+
+/* Qué es */
+.about p{max-width:820px;margin:0 auto 1em;text-align:center;color:var(--muted)}
+.about p.strong{color:var(--ink);font-weight:600}
+
+/* Para quién */
+.who{background:var(--blue-soft)}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
+.card img{height:170px;width:auto;margin:0 auto 20px;object-fit:contain}
+.card h3{text-align:center;font-weight:400;color:var(--ink)}
+.card h3 b{color:var(--navy)}
+.card ul{padding-left:1.1em;margin:0;color:var(--muted)}
+.card li{margin:.35em 0}
+
+/* Por qué */
+.why .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.why h2{text-align:left}
+.why .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.feat svg{width:30px;height:30px;color:var(--blue);margin-bottom:10px}
+.feat h3{font-size:1rem}
+.feat p{font-size:.9rem;color:var(--muted);margin:0}
+.why .grid .feat:first-child{grid-column:2}
+.why .grid .feat:nth-child(2){grid-column:1;grid-row:2}
+
+/* Qué permite */
+.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
+.row:nth-child(even) .txt{order:2;text-align:right}
+.row img{max-height:420px;margin:0 auto}
+.row h3{font-size:1.25rem}
+.row p{color:var(--muted)}
+
+/* FAQ */
+.faq{background:var(--blue-soft)}
+.faq .list{max-width:820px;margin:40px auto 0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+details{border-bottom:1px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;padding:18px 56px 18px 24px;position:relative;font-weight:600;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:22px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;transition:.2s}
+details[open] summary::after{transform:rotate(180deg);background-color:var(--navy)}
+details[open] summary{background:var(--blue-soft)}
+.ans{padding:4px 24px 20px;color:var(--muted)}
+.ans p{margin:.6em 0}
+.ans ol{margin:.4em 0;padding-left:1.3em}
+.ans h4{margin:1em 0 .2em;color:var(--ink);font-size:.95rem}
+
+/* Contacto */
+.contact form{max-width:520px;margin:32px auto 0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:grid;gap:14px}
+.contact p.sub{text-align:center;color:var(--muted);margin:0}
+label{font-size:.85rem;font-weight:600;color:var(--ink)}
+input,textarea{width:100%;font:inherit;padding:.7em .9em;border:1px solid #cfd6e4;border-radius:8px;margin-top:4px}
+input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+textarea{min-height:120px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;font-weight:400;color:var(--muted)}
+.consent input{width:auto;margin-top:3px}
+.hp{position:absolute;left:-5000px}
+.form-msg{text-align:center;font-size:.9rem;min-height:1.2em;margin:0}
+.form-msg.ok{color:#127a3a}.form-msg.err{color:#b3261e}
+.news{text-align:center;color:var(--navy);font-weight:700;font-size:1.1rem;padding:0 0 64px}
+
+/* Footer */
+footer{background:var(--navy);color:#cfd8f5;padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px}
+footer .logo b{color:#fff}
+footer .logo small{color:#cfd8f5}
+footer h4{color:#fff;margin:0 0 10px;font-size:.95rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer a{color:#cfd8f5;text-decoration:none}
+footer a:hover{color:#fff}
+footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;font-size:.8rem}
+
+/* Placeholders pendientes */
+.todo{outline:2px dashed #f0a500;outline-offset:2px}
+
+@media (max-width:860px){
+  .nav ul,.nav .cta{display:none}
+  .menu-btn{display:block}
+  .nav.open ul,.nav.open .cta{display:flex;flex-direction:column;position:absolute;left:0;right:0;background:#fff;padding:16px 24px;gap:14px}
+  .nav.open ul{top:72px;border-bottom:1px solid var(--line)}
+  .nav.open .cta{top:calc(72px + 150px);border-bottom:1px solid var(--line)}
+  .hero .wrap,.cards2,.why .wrap,.row{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .row .txt,.row:nth-child(even) .txt{order:0;text-align:left}
+  .why h2{text-align:center}
+  .why .grid{grid-template-columns:1fr}
+  .why .grid .feat:first-child,.why .grid .feat:nth-child(2){grid-column:auto;grid-row:auto}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header>
+  <nav class="wrap nav" aria-label="Principal">
+    <a class="logo" href="#inicio" aria-label="CUA, inicio"><b>CUA</b><small>Certificado Único de Alquiler</small></a>
+    <ul>
+      <li><a href="#que-es">¿Qué es CUA?</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="cta">
+      <a class="btn btn-ghost" href="https://app.cua.ar">Iniciar sesión</a>
+      <a class="btn btn-primary" href="https://app.cua.ar">Registrate gratis</a>
+    </div>
+    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="inicio">
+    <div class="wrap">
+      <div>
+        <h1>La solución para la gestión de garantías inmobiliarias</h1>
+        <p class="lead">Sé tu propia garantía a la hora de alquilar</p>
+        <a class="btn btn-primary" href="#que-es">Ver más</a>
+      </div>
+      <div class="hero-img">
+        <img src="assets/img/hero.webp" width="900" height="900" alt="Pantallas de la app CUA: informe detallado y denuncias de un certificado en curso">
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="que-es">
+    <div class="wrap">
+      <h2>¿Qué es CUA?</h2>
+      <p class="strong">CUA es una solución digital multiplataforma que revolucionará el mercado inmobiliario de alquileres, ya que plantea un nuevo modelo que permite simplificar las gestiones inmobiliarias, a través de un Certificado Único de Alquiler, integrando todo en un único lugar.</p>
+      <p>Brinda seguridad y transparencia entre las partes, a través de la emisión de informes detallados, logrando disminuir las garantías necesarias al poseer una base histórica de comportamiento en alquileres previos.</p>
+      <p>La plataforma ofrece herramientas para gestionar denuncias de manera rápida y efectiva. Con esta plataforma, tanto propietarios, gestores como inquilinos podrán iniciar y resolver quejas o reclamos relacionadas con la propiedad o vinculado a la relación contractual. Esto reduce los riesgos y los conflictos entre las partes, ofreciendo una resolución amistosa y la intervención de CUA para mediar cualquier diferencia, brindando información legal y asesoramiento en temas relacionados con el alquiler de propiedades.</p>
+      <p>CUA también es una excelente opción para aquellos propietarios que quieren administrar sus propiedades de manera más eficiente.</p>
+    </div>
+  </section>
+
+  <section class="who" id="beneficios">
+    <div class="wrap">
+      <h2>¿Para quién es CUA?</h2>
+      <div class="cards2">
+        <article class="card">
+          <img src="assets/img/propietarios.webp" width="600" height="309" alt="" loading="lazy">
+          <h3>Como <b>propietarios</b> podrás</h3>
+          <ul>
+            <li>Garantizar el cobro de deudas o daños al momento de finalizada la relación contractual.</li>
+            <li>Iniciar reclamos/denuncias en cualquier momento del contrato.</li>
+            <li>Generar informes detallados de comportamiento histórico de inquilinos.</li>
+            <li>Gestionar tus propiedades y delegar la administración a las inmobiliarias.</li>
+            <li>Acceder a alertas/notificaciones ante eventos del sistema.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <img src="assets/img/inquilinos.webp" width="600" height="444" alt="" loading="lazy">
+          <h3>Como <b>inquilino</b> podrás</h3>
+          <ul>
+            <li>Evitar fraudes en el momento de alquilar, eligiendo propiedades que realmente existan y propietarios validados.</li>
+            <li>Disminuir las garantías de entrada.</li>
+            <li>Iniciar reclamos/denuncias de arreglos que correspondan al propietario.</li>
+            <li>Conocer el historial del propietario en relación a alquileres previos.</li>
+            <li>Pagar solo lo que te corresponde a una tasa de interés justa.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="wrap">
+      <div>
+        <h2>¿Por qué elegir CUA?</h2>
+        <p>¡Descubrí más sobre la potencialidad de CUA!</p>
+      </div>
+      <div class="grid">
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+          <h3>Elimina las garantías</h3>
+          <p>Brinda <b>seguridad, confianza y transparencia</b> en las relaciones inquilinos-gestores-propietarios, permitiendo que el comportamiento histórico del propio inquilino sirva de garantía para contratos actuales y futuros.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3l7 7-3 3-7-7zM9 8l7 7M3 21h10M11 11l-7 7"/></svg>
+          <h3>Gestiona denuncias</h3>
+          <p>Simplifica la <b>gestión de denuncias</b>, otorgando seguridad entre las partes al aportar evidencia objetiva para la resolución de conflictos.</p>
+        </div>
+        <div class="feat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>
+          <h3>Evita fraudes</h3>
+          <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tu propiedad evitando fraudes con el uso de los datos. Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para su uso habitual como con fines turísticos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="wrap">
+      <h2>¿Qué nos permite CUA?</h2>
+      <div class="row">
+        <div class="txt">
+          <h3>Emisión de informes detallados</h3>
+          <p>Como propietario/gestor podrás conocer el historial del comportamiento de los futuros inquilinos, detallando las denuncias activas e incidentes, otorgando seguridad en el momento de alquilar.</p>
+        </div>
+        <img src="assets/img/informes.webp" width="900" height="900" alt="Pantallas de solicitud de informe detallado" loading="lazy">
+      </div>
+      <div class="row">
+        <div class="txt">
+          <h3>Generación de CUA</h3>
+          <p>El <b>C</b>ertificado <b>Ú</b>nico de <b>A</b>lquiler es una herramienta que permite reforzar las relaciones entre inquilino-gestor-propietario, acompañando en el ciclo de vida completo del alquiler. El CUA otorga transparencia e integridad en el intercambio de información entre las partes, estableciendo validación del estado de la propiedad y contractuales, como también la posibilidad de accionar denuncias y agilizando la comunicación.</p>
+        </div>
+        <img src="assets/img/certificados-cua.webp" width="900" height="900" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy">
+      </div>
+      <div class="row">
+        <div class="txt">
+          <h3>Gestión de denuncias</h3>
+          <p>La existencia de CUAs activos otorga a las partes la posibilidad de iniciar reclamos/denuncias, a través del registro de evidencia objetiva sobre el estado de la propiedad antes, durante y después del alquiler. Asimismo, se podrá involucrar a la administración de CUA para mediar conflictos que requieran mayor nivel de análisis.</p>
+        </div>
+        <img src="assets/img/denuncias.webp" width="900" height="900" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy">
+      </div>
+      <div class="row">
+        <div class="txt">
+          <h3>Delega la administración a las inmobiliarias</h3>
+          <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
+        </div>
+        <img src="assets/img/delegar-inmobiliarias.webp" width="900" height="900" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy">
+      </div>
+      <div class="row">
+        <div class="txt">
+          <h3>Notificaciones</h3>
+          <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
+        </div>
+        <img src="assets/img/notificaciones.webp" width="900" height="900" alt="Correo de invitación de CUA en una computadora" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <div class="list">
+        <details open><summary>¿Qué es un CUA?</summary><div class="ans">
+          <p>Es un Certificado Único de Alquiler el cual consiste en una entidad digital que es iniciada por el propietario y aprobado por el inquilino y se describen, A) datos de las partes, B) detalles del inmueble y C) detalles del acuerdo o contrato.</p>
+        </div></details>
+        <details><summary>¿Para qué sirve CUA?</summary><div class="ans">
+          <p>Dentro de esta entidad digital o CUA las partes contarán con herramientas de comunicación directa de reclamos llamados “Denuncias” con sistema de notificaciones, donde podrán requerir la intervención de la Administración de CUA de ser necesario. Para el inquilino tiene dos beneficios directos bien definidos, puede negociar otorgar menos garantías a cambio de la emisión de un CUA a favor de un propietario, por ejemplo 1 garante en vez de tres, y puede dar aviso de vicios ocultos o roturas del inmueble o accesorios que son a cargo del propietario, todo dentro de la misma plataforma. Para el propietario tiene como beneficio que le dará derecho a informar cualquier anomalía en el desarrollo del contrato, incluso después de finalizado éste. Toda la información acontecida dentro del CUA quedará en la base de datos y será el antecedente para tu próximo alquiler, pudiendo ser consultada en los “Informes Detallados” de personas. Además de otros beneficios que se agregarán en las versiones futuras como contrato digital, firma digital, recibo digital centralizando de esta manera toda la gestión de un alquiler en un solo lugar.</p>
+        </div></details>
+        <details><summary>¿Tiene costo?</summary><div class="ans">
+          <p>La Emisión del CUA es gratuita en su versión de lanzamiento, luego tendrá costos mínimos y máximos beneficios.</p>
+        </div></details>
+        <details><summary>¿En qué momento lo tramito?</summary><div class="ans">
+          <p>Se tramita en cualquier momento del alquiler, es decir, antes (recomendado) o durante el alquiler.</p>
+        </div></details>
+        <details><summary>¿Debo tener sí o sí un contrato para emitir un CUA?</summary><div class="ans">
+          <p>No. CUA es una entidad que funciona independientemente del contrato. CUA es un contrato de adhesión, aceptado en los términos y condiciones, que recopila información del acuerdo y lo informa en caso de ser solicitado.</p>
+        </div></details>
+        <details><summary>¿Qué es un informe detallado?</summary><div class="ans">
+          <p>Es un documento digital que puede solicitar un usuario registrado sobre el historial de otro usuario. El mismo se remite vía mail.</p>
+        </div></details>
+        <details><summary>¿Cómo rescindir un CUA con otro usuario? (versión CUA 1.0)</summary><div class="ans">
+          <p>Para rescindir un CUA existen 2 formas, una en efectivo y otra por depósito o transferencia, cada una consta de 3 pasos:</p>
+          <h4>Por transferencia o depósito bancario</h4>
+          <ol>
+            <li>La parte que desea rescindir debe ingresar a “Denuncias” y luego “iniciar denuncia”; en Motivo seleccionar “rescindir CUA” y subir foto de la Cláusula de rescisión del contrato si lo hubiere (para el caso que NO se hubiere subido foto del contrato cuando se emitió el CUA).</li>
+            <li>El sistema notificará a la otra parte y ésta deberá presionar en “Comentar” e ingresar CBU y/o alias, titular, DNI, CUIT/CUIL de la cuenta donde desea recibir el pago y el monto de la cláusula de rescisión y luego presionar “Enviar”.</li>
+            <li>El sistema notificará a quien inició la rescisión; éste debe presionar “comentar” y subir comprobante de depósito/transferencia del monto en la cuenta indicada y luego en la misma acción presionar “accionar” y seleccionar “Solicitar intervención de CUA”.</li>
+          </ol>
+          <h4>En efectivo</h4>
+          <p>CUA no recomienda esta modalidad ya que la Administración de CUA, ante el eventual caso de mala fe y argumentación de falsedad del recibo en su firma o en su monto, no podrá remediar el caso y una de las partes saldrá perjudicada.</p>
+          <p>Para el caso que las partes lo hagan en efectivo y recibo común:</p>
+          <ol>
+            <li>Ingresar al CUA, presionar botón “Denuncias”, luego presionar “iniciar denuncia”; en “Motivo” seleccionar “rescindir CUA”, en descripción del problema escribir “forma de pago en Efectivo y recibo X” y subir foto de la cláusula de rescisión del contrato si lo hubiera.</li>
+            <li>El sistema notificará a la otra parte; ésta debe ir a “Denuncias”, presionar “Comentar” y escribir “acepto pago en efectivo por el monto de … (ingresar monto de la Cláusula de rescisión)” y presionar “enviar”.</li>
+            <li>El sistema notificará a la parte que inició la rescisión con los datos del paso 2; acto seguido deberá subir el Recibo X firmado por la contraparte, presionar el botón “Accionar” y seleccionar “solicitar intervención de CUA”.</li>
+          </ol>
+        </div></details>
+        <details><summary>¿Cómo rescindir un CUA con otro usuario? (versión CUA 2.0)</summary><div class="ans">
+          <p>Para rescindir un CUA hay dos formas, una en efectivo y otra por depósito o transferencia, cada una consta de 3 pasos:</p>
+          <h4>Por depósito o transferencia</h4>
+          <ol>
+            <li>Presionar botón “Rescindir”, seleccionar forma de pago “Depósito/transferencia” y subir foto de la cláusula de rescisión (solo en el caso que NO se hubiere subido foto del contrato cuando se emitió el CUA).</li>
+            <li>El sistema notificará a la otra parte y le solicitará CBU/alias, nombre, apellido, DNI, CUIT/CUIL del titular de la cuenta e ingresar monto de la Cláusula de Rescisión y presionar “Aceptar y enviar”.</li>
+            <li>El sistema notificará a la parte que inició la rescisión, y ésta deberá subir el comprobante de depósito/transferencia a la cuenta indicada en el paso 2 y presionar el botón “Enviar a Administración de CUA”.</li>
+          </ol>
+          <h4>En efectivo</h4>
+          <p>CUA no recomienda esta modalidad ya que la Administración de CUA, ante el eventual caso de mala fe y argumentación de falsedad del recibo en su firma o en su monto, no podrá remediar el caso y una de las partes saldrá perjudicada.</p>
+          <p>En el caso que las partes lo hagan en efectivo y recibo común:</p>
+          <ol>
+            <li>Ingresar al CUA, presionar botón “Rescindir”, seleccionar forma de pago en “Efectivo y recibo X” y subir foto de la cláusula de rescisión del contrato si lo hubiera.</li>
+            <li>El sistema alertará a la otra parte y solicitará ingresar el monto de la cláusula de rescisión y presionar “Aceptar y enviar”.</li>
+            <li>El sistema notificará a la parte que inició la rescisión con los datos del paso 2, y ésta deberá subir el Recibo X firmado por la contraparte y presionar el botón “Enviar a Administración de CUA”.</li>
+          </ol>
+        </div></details>
+        <details><summary>¿Qué es una Denuncia?</summary><div class="ans">
+          <p>Es una acción que permite intercambiar reclamos con la otra parte, creando un historial de cada reclamo. Por ese medio resolverás problemáticas y, en caso de no poder resolverlas, solicitarás la intervención de la Administración de CUA.</p>
+        </div></details>
+        <details><summary>¿Qué documentación debo suministrar al iniciar una denuncia?</summary><div class="ans">
+          <p>Deberás subir toda documentación o imagen necesaria para que, en el caso que no puedas resolver la situación con la otra parte, CUA pueda resolver la cuestión indicando los pasos a seguir; en caso omiso CUA dejará historial negativo y con deuda, si correspondiere, en los registros de CUA.</p>
+        </div></details>
+        <details><summary>¿Qué plazos tengo para iniciar una denuncia?</summary><div class="ans">
+          <p>Se puede iniciar en todo el ciclo de vida de un CUA hasta los 30 días posteriores a su culminación.</p>
+        </div></details>
+        <details><summary>¿Qué plazos tengo para subsanar una denuncia?</summary><div class="ans">
+          <p>Tienes 60 días para subsanar una denuncia. Luego de los 30 días, si es una denuncia con monto determinado, podría tener recargos.</p>
+        </div></details>
+        <details><summary>¿Qué pasa si subsano dentro de los 60 días?</summary><div class="ans">
+          <p>Si regularizás la situación dentro de los 60 días esto evitará que se genere todo tipo de historial negativo dentro de tu registro. ¡RECOMENDAMOS CUIDAR TU HISTORIAL!</p>
+        </div></details>
+        <details><summary>¿Qué pasa si NO subsano dentro de los 60 días?</summary><div class="ans">
+          <p>La primera es si tenías que subsanar una situación o abonar una suma de dinero y cumpliste con la misma después de los 60 días; en este caso en el registro aparecerá lo sucedido e informará que cumpliste (sugerimos subsanar antes de los 60 días). Ahora, ante la segunda situación, una denuncia con más de 60 días y sin registro de cumplimiento de la misma genera historial negativo y con deuda en el caso que correspondiere, afectando tu capacidad de volver a contratar un alquiler y generando día a día un costo más elevado para que en el historial se visualice que cumpliste con tu obligación. Este historial aparecerá para tu próximo alquiler y contendrá todos los detalles de lo acontecido. EVITE esta situación.</p>
+        </div></details>
+        <details><summary>¿Puedo solicitar la baja del usuario?</summary><div class="ans">
+          <p>Sí.</p>
+        </div></details>
+        <details><summary>Si solicito la baja de un usuario, ¿mi historial desaparece?</summary><div class="ans">
+          <p>NO, el historial generado por Ud. nunca se dará de baja, siempre será visible para los usuarios que lo soliciten, aunque Ud. haga la baja. CUIDE su historial.</p>
+        </div></details>
+        <details><summary>¿Cómo pruebo que aboné, subsané o cumplí con una denuncia activa?</summary><div class="ans">
+          <p>Ingrese al CUA que contiene la denuncia a través del botón “denuncias”, seleccione la misma y presione “Comentar”. Allí ingrese su comentario y suba la documentación que acredite su cumplimiento.</p>
+        </div></details>
+        <details><summary>Si inicié una denuncia y la contraparte me cumplió, ¿cómo doy de baja la denuncia?</summary><div class="ans">
+          <p>Ingresa al CUA que contiene la denuncia a través del botón “denuncias”, luego presiona “Accionar” y termina presionando “Marcar como resuelta” o “Cancelar denuncia”.</p>
+        </div></details>
+        <details><summary>¿Qué hago si cumplí con lo requerido en la denuncia y el denunciante no hace la baja de la denuncia?</summary><div class="ans">
+          <p>Primero asegúrate de haber seguido los pasos de la pregunta “¿Cómo pruebo que aboné, subsané o cumplí con una denuncia activa?”.</p>
+          <p>Si ya hiciste este paso, presiona el botón “comentar” y escribí: “Quiero que marques como resuelta mi denuncia”; esto genera una notificación a la otra parte para que accione y marque como Resuelta la denuncia.</p>
+          <p>Si hiciste el paso anterior y aún no tuviste respuesta dentro de un tiempo prudente, ingresa a la denuncia y presiona “Solicitar intervención de CUA”. Aquí CUA puede multar a la parte que no accionó y registrar el hecho.</p>
+        </div></details>
+        <details><summary>¿Cuánto tiempo subsiste la denuncia en mi historial (prescripción) si no cumplo con la denuncia?</summary><div class="ans">
+          <p>La denuncia no prescribe, tu comportamiento quedará registrado de forma permanente.</p>
+        </div></details>
+        <details><summary>¿Qué hago si la denuncia es falsa?</summary><div class="ans">
+          <p>Revisa la documentación y/o imágenes que subió la parte iniciadora de la denuncia; en el caso que sea falsa ingresa a “Denuncias”, selecciona la denuncia y presiona “Comentar”, describí la falsedad de la denuncia, subí documentación o imágenes que lo respalden y presiona “solicitar la intervención de CUA”. Si comprobamos la falsedad de la denuncia la daremos de baja, y si comprobamos la falsedad de tu comentario seguirá activa.</p>
+          <p>Además, para la parte mal intencionada afectaremos el historial en forma negativa y aplicaremos multa.</p>
+        </div></details>
+        <details><summary>¿Puedo utilizar la información de CUA para un proceso judicial?</summary><div class="ans">
+          <p>La información de CUA es solo a los fines y objetivos de esta plataforma. Todas las denuncias, reclamos, contratos y demás interacciones relacionadas a la actividad de la plataforma NO pueden ser utilizadas en un proceso judicial. Todo lo que necesites denunciar, probar, cobrar y/o cualquier reclamo que necesites realizar judicialmente, deberás hacerlo por vía judicial en la forma y bajo los procedimientos que indican las leyes.</p>
+        </div></details>
+        <details><summary>¿CUA suple la necesidad de un contrato?</summary><div class="ans">
+          <p>NO. CUA refuerza y condiciona a la buena voluntad de las partes, orientando y mediando a las partes a un buen desarrollo del contrato. El contrato sigue siendo necesario. Pronto lo podrás hacer digitalmente en CUA y lo tendrás disponible en forma inmediata en tu smartphone.</p>
+        </div></details>
+        <details><summary>¿CUA es parte del contrato principal?</summary><div class="ans">
+          <p>No, CUA es un contrato de adhesión independiente que aceptás en los Términos y Condiciones. El contrato de alquiler y su contenido es independiente de CUA.</p>
+        </div></details>
+        <details><summary>¿CUA suple el trabajo inmobiliario?</summary><div class="ans">
+          <p>NO, en absoluto. Por el contrario, CUA es una herramienta de ayuda para el Corredor Inmobiliario. Los Agentes inmobiliarios tendrán cada vez más beneficios dentro de la plataforma.</p>
+        </div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2>Contactate con nosotros</h2>
+      <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
+      <form id="contact-form" novalidate>
+        <div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="100"></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+        <div><label for="f-tel">Teléfono <span style="font-weight:400">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
+        <div><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" required maxlength="3000"></textarea></div>
+        <input class="hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent"><input type="checkbox" name="consentimiento" required>
+          <span>Acepto que CUA use estos datos solo para responder mi consulta, según la <a href="#" class="todo" title="Pendiente: falta el texto de la política">Política de privacidad</a> (Ley 25.326).</span></label>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <p class="news wrap">¡Quedate atento a las novedades de nuevas funcionalidades de CUA!</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio"><b>CUA</b><small>Certificado Único de Alquiler</small></a>
+      <h4 style="margin-top:18px">Redes</h4>
+      <p class="todo" style="margin:0">Pendiente: enlaces a redes</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <ul>
+        <li><a href="#que-es">Nosotros</a></li>
+        <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#" class="todo" title="Pendiente: falta el texto">Términos y condiciones</a></li>
+        <li><a href="#" class="todo" title="Pendiente: falta el texto">Política de privacidad</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="https://app.cua.ar">Iniciar sesión</a></li>
+        <li><a href="https://app.cua.ar">Registrate gratis</a></li>
+        <li><a href="mailto:contacto@cua.ar">contacto@cua.ar</a></li>
+      </ul>
+    </div>
+    <p class="copy">© <span id="year">2026</span> CUA · Certificado Único de Alquiler</p>
+  </div>
+</footer>
+
+<script>
+// Menú móvil
+const nav=document.querySelector('.nav'),mb=document.querySelector('.menu-btn');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
+document.getElementById('year').textContent=new Date().getFullYear();
+
+// Formulario de contacto.
+// FORM_ENDPOINT: URL del Google Apps Script publicado (ver apps-script/Code.gs). Vacío = modo demo.
+const FORM_ENDPOINT='';
+const form=document.getElementById('contact-form'),msg=form.querySelector('.form-msg');
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  msg.className='form-msg';
+  if(!form.checkValidity()){msg.textContent='Revisá los campos obligatorios y aceptá la política de privacidad.';msg.classList.add('err');form.reportValidity();return}
+  if(form.sitio_web.value){return} // anti-spam (honeypot)
+  const data=Object.fromEntries(new FormData(form));
+  const btn=form.querySelector('button');btn.disabled=true;msg.textContent='Enviando…';
+  try{
+    if(!FORM_ENDPOINT){await new Promise(r=>setTimeout(r,600));msg.textContent='Borrador: el envío todavía no está conectado.';msg.classList.add('err');return}
+    await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
+    form.reset();msg.textContent='¡Gracias! Recibimos tu consulta y te responderemos a la brevedad.';msg.classList.add('ok');
+  }catch(err){msg.textContent='No pudimos enviar tu consulta. Escribinos a contacto@cua.ar.';msg.classList.add('err')}
+  finally{btn.disabled=false}
+});
+</script>
+</body>
+</html>
