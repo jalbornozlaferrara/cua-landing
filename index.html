@@ -123,19 +123,39 @@ header.flota .logo span{display:none}
 .about .note b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.about .lead{font-size:16px;line-height:24px}}
 </style>
+<style>
+/* Opción B: grilla "bento" de 4 bloques de distinto tamaño */
+.bento{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a a b" "c d d";gap:20px;text-align:left}
+.bento .t{position:relative;overflow:hidden;background:var(--soft);border-radius:28px;padding:28px;display:flex;gap:12px;min-height:300px}
+.bento .t1{grid-area:a}.bento .t2{grid-area:b;background:var(--navy);color:#fff}.bento .t3{grid-area:c;flex-direction:column}.bento .t4{grid-area:d}
+.bento .tx{flex:1 1 55%;display:flex;flex-direction:column;align-items:flex-start}
+.bento .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.bento .t2 .num{background:#fff;color:var(--navy)}
+.bento h3{font-size:22px;line-height:1.25;font-weight:700;color:#000;margin:16px 0 8px}
+.bento .t2 h3{color:#fff}
+.bento p{font-size:15px;line-height:1.55;color:var(--gray)}
+.bento .t2 p{color:#d6def3}
+.bento .chip{margin-top:auto}
+.bento .tx .chip{margin-top:16px}
+.bento img{flex:0 0 auto;width:auto;max-height:240px;align-self:flex-end;margin:0 -8px -28px 0}
+.bento .t3 img{max-height:170px;align-self:center;margin:8px 0 -28px}
+@media (max-width:800px){.bento{grid-template-columns:1fr;grid-template-areas:none;margin-top:36px}.bento .t{grid-area:auto;min-height:0;flex-direction:column}.bento img{align-self:center;max-height:200px;margin:8px 0 -28px}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .bento .t{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .bento .t img{animation:asomar linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}}
+@keyframes asomar{from{transform:translateY(60px) scale(.9);opacity:.2}to{transform:none;opacity:1}}
+</style>
 <section class="about" id="que-es">
   <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
-  <div class="procw">
-  <span class="track" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-  <ol class="proc">
-    <li><span class="dot" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></li>
-    <li><span class="dot" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></li>
-    <li><span class="dot" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></li>
-    <li><span class="dot" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></li>
+  <ol class="bento">
+    <li class="t t1"><div class="tx"><span class="num" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></div><img src="assets/img/certificados.webp" width="670" height="890" alt="Pantalla de un CUA aprobado" loading="lazy"></li>
+    <li class="t t2"><div class="tx"><span class="num" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></div></li>
+    <li class="t t3"><div class="tx"><span class="num" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></div><img src="assets/img/denuncias.webp" width="820" height="860" alt="Pantalla de denuncias" loading="lazy"></li>
+    <li class="t t4"><div class="tx"><span class="num" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></div><img src="assets/img/informes.webp" width="790" height="900" alt="Pantalla de informe detallado" loading="lazy"></li>
   </ol>
-  </div>
   <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
 
@@ -601,7 +621,7 @@ form.addEventListener('submit',async e=>{
 {
   if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-io');
-    const els=document.querySelectorAll('.row,.card,.proc li,.acc .art');
+    const els=document.querySelectorAll('.row,.card,.bento .t,.acc .art');
     els.forEach(e=>e.classList.add('rv'));
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
     els.forEach(e=>io.observe(e));
