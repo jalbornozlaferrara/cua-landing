@@ -9,7 +9,7 @@ Landing estática de una página basada en el boceto de Figma (archivo "CUA", p�
 - `originales/` — PNG originales exportados de Figma (no se publican)
 
 ## Pendientes (marcados con borde naranja punteado en el borrador)
-- Texto de Términos y condiciones y de Política de privacidad (Ley 25.326)
+- Revisión legal de terminos.html (texto provisto por CUA, ver docs/legal/)
 - Enlaces a redes sociales
 - Logo CUA en SVG (hoy es texto)
 - Conectar el formulario: publicar `Code.gs` y completar `FORM_ENDPOINT`
