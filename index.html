@@ -532,6 +532,7 @@ form.addEventListener('submit',async e=>{
     /* Títulos: suben, crecen y se tiñen */
     h2{animation:titulo linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
     .acc h2{animation:none}
+    .prob h2,.final h2{animation-name:titulo-claro}
   }
 }
 @keyframes entrar{from{opacity:0;transform:translateY(50px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
@@ -543,6 +544,7 @@ form.addEventListener('submit',async e=>{
 @keyframes lado-der{from{opacity:0;transform:translateX(160px) rotate(5deg) scale(.9);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
 @keyframes flotar{to{transform:translateY(-160px) scale(1.12) rotate(-5deg)}}
 @keyframes titulo{from{opacity:.15;transform:translateY(50px) scale(.9);color:#9aa6c4}to{opacity:1;transform:none;color:var(--navy)}}
+@keyframes titulo-claro{from{opacity:.15;transform:translateY(50px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes llegar{from{opacity:0;transform:translateY(260px) rotate(-12deg) scale(.8)}to{opacity:1;transform:none}}
 /* Alternativa sin scroll-driven animations: estado inicial hasta que el bloque entra en pantalla (.in) */
 .js-io .row .pic img,.js-io .row .txt,.js-io .bento .t,.js-io .acc .p1,.js-io .acc .p2,.js-io .acc .p3,.js-io h2{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter .9s ease}
