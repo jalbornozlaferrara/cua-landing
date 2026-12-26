@@ -143,8 +143,9 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <style>
 .why{max-width:810px;margin:0 auto;padding:84px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 31px}
-.why .intro{align-self:center;padding-left:16px}
-.why h2{text-align:left;margin-bottom:15px}
+.why .intro{grid-column:1/-1;text-align:center;margin-bottom:8px}
+.why h2{margin-bottom:15px}
+.why .ic{display:block}
 .why .intro p{color:var(--gray)}
 .why .card{padding:19px 16px 24px;min-height:243px}
 .why .card img{width:44px;height:auto}
@@ -171,12 +172,17 @@ header{position:sticky;top:0;z-index:50;background:#fff}
   <div class="card">
     <img src="assets/img/ic-casa.png" width="50" height="48" alt="">
     <h3>Evita fraudes</h3>
-    <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tus propiedades evitando fraudes con el uso de los datos.<br>Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para uso habitual como con fines turísticos.</p>
+    <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tus propiedades evitando fraudes con el uso de los datos.</p>
+  </div>
+  <div class="card">
+    <svg class="ic" width="44" height="48" viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h7l1 2.5H20v14H4V6h3.5z"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg>
+    <h3>Respaldo</h3>
+    <p>Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para uso habitual como con fines turísticos.</p>
   </div>
 </section>
 
 <style>
-.feat{max-width:922px;margin:0 auto;padding:197px 16px 60px}
+.feat{max-width:922px;margin:0 auto;padding:197px 16px 20px}
 .feat h2{font-size:20px;line-height:27px;margin-bottom:40px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;min-height:500px}
 .row h3{font-size:20px;line-height:27px;font-weight:400;color:var(--ink);margin-bottom:16px}
@@ -221,6 +227,48 @@ header{position:sticky;top:0;z-index:50;background:#fff}
       <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
     </div>
     <img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy">
+  </div>
+</section>
+
+<style>
+.acc{max-width:1296px;margin:0 auto;padding:60px 16px 0;display:grid;grid-template-columns:minmax(0,547px) minmax(0,624px);gap:0 49px;justify-content:center;align-items:start}
+.acc .art{position:relative;aspect-ratio:547.44/378;width:100%;margin-top:7px}
+.acc .art>*{position:absolute}
+.acc .f{top:0;height:100%;width:39.38%}
+.acc .f1{left:0}.acc .f2{left:30.69%}.acc .f3{left:61.72%;width:38.28%}
+.acc .dt{left:29.65%;top:19.8%;width:2.165%;height:4.49%}
+.acc .scr{top:8.99%;width:25.94%;height:79.63%;border-radius:10px;overflow:hidden}
+.acc .scr img{position:absolute;left:0;top:-1.42%;width:100%;height:103.18%;max-width:none}
+.acc .s1{left:7.49%}.acc .s2{left:38.18%}.acc .s2 img{top:-1.25%}
+.acc .s3{left:68.68%;top:11.64%;height:76.98%;width:25.94%;border-radius:10px;object-fit:cover}
+.acc .tabs{border-bottom:1px solid #dee2e6;height:51px}
+.acc .tab{display:inline-flex;align-items:center;justify-content:center;width:211px;height:51px;border-bottom:5px solid var(--navy);font-size:20px;line-height:30px;font-weight:600;color:#495057;padding-top:4px}
+.acc .k{color:var(--navy);font-size:12.8px;line-height:19.2px;font-weight:700;margin-top:29px}
+.acc h2{text-align:left;color:#483d3a;font-size:31.3px;line-height:37.5px;font-weight:400;margin-top:2px}
+.acc h2 b{font-weight:700}
+.acc .tx p{color:#483d3a;line-height:24px;margin-top:25px}
+.acc .tx p+p{margin-top:16px}
+.acc .btn{margin-top:36px;height:38px;border-radius:8px;padding:0 32px;font-weight:700}
+@media (max-width:1000px){.acc{grid-template-columns:minmax(0,1fr);gap:32px;max-width:640px}.acc .art{order:2}}
+@media (max-width:480px){.acc .tab{width:auto;padding:4px 16px 0}.acc h2{font-size:26px;line-height:32px}}
+</style>
+<section class="acc" id="acceso">
+  <div class="art" role="img" aria-label="Pasos en el celular: ingresar a app.cua.ar, elegir Agregar a inicio y abrir CUA como una aplicación más">
+    <img class="f f1" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="f f2" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="dt" src="assets/img/acceso/detalle.svg" width="12" height="17" alt="">
+    <img class="f f3" src="assets/img/acceso/marco-celular-3.webp" width="210" height="378" alt="">
+    <div class="scr s1"><img src="assets/img/acceso/paso-1-login.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <div class="scr s2"><img src="assets/img/acceso/paso-2-agregar-inicio.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <img class="s3" src="assets/img/acceso/paso-3-app-instalada.webp" width="426" height="922" alt="" loading="lazy">
+  </div>
+  <div class="tx">
+    <div class="tabs"><span class="tab">ANDROID&nbsp;&nbsp;/&nbsp;&nbsp;IOS</span></div>
+    <p class="k">INSTALACIÓN</p>
+    <h2>¿Cómo instalo acceso a <b>CUA</b>?</h2>
+    <p>Para utilizar la aplicación sólo necesitas ingresar al link: <a href="https://app.cua.ar">https://www.app.cua.ar</a>, <b>agregar CUA a la pantalla principal o al inicio, dependiendo el sistema operativo que tengas</b> y ya podes comenzar a gestionar tus alquileres. ¡Instalación rápida y fácil!</p>
+    <p>¡Cuando quieras utilizarla te aparecerá como una aplicación más en tu dispositivo!</p>
+    <a class="btn btn-p" href="https://app.cua.ar">Ir a CUA</a>
   </div>
 </section>
 
@@ -406,6 +454,7 @@ footer{background:var(--navy);color:#fff}
       <ul>
         <li><a href="#que-es">Nosotros</a></li>
         <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="#acceso">Cómo instalar CUA</a></li>
         <li><a href="#contacto">Contacto</a></li>
         <li><a href="terminos.html#terminos">Términos y condiciones</a></li>
         <li><a href="terminos.html#privacidad">Política de privacidad</a></li>
