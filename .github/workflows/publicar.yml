@@ -25,11 +25,8 @@ env:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    environment:
-      name: newlanding
-      url: https://newlanding.cua.ar
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Armar carpeta del sitio (solo lo que se publica)
         run: |
@@ -39,7 +36,7 @@ jobs:
           find _sitio -type f | sort
 
       - name: Credenciales de AWS (OIDC)
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v5
         with:
           role-to-assume: ${{ env.ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
