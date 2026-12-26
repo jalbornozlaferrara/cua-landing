@@ -137,9 +137,9 @@ header.flota .logo span{display:none}
 .bento .t2 p{color:#d6def3}
 .bento .chip{margin-top:auto}
 .bento .tx .chip{margin-top:16px}
-.bento img{flex:0 0 auto;width:auto;max-height:240px;align-self:flex-end;margin:0 -8px -28px 0}
-.bento .t3 img{max-height:170px;align-self:center;margin:8px 0 -28px}
-@media (max-width:800px){.bento{grid-template-columns:1fr;grid-template-areas:none;margin-top:36px}.bento .t{grid-area:auto;min-height:0;flex-direction:column}.bento img{align-self:center;max-height:200px;margin:8px 0 -28px}}
+.bento img{flex:0 0 auto;width:auto;max-width:none;height:240px;align-self:flex-end;margin:0 -8px -28px 0}
+.bento .t3 img{height:170px;align-self:center;margin:8px 0 -28px}
+@media (max-width:800px){.bento{grid-template-columns:1fr;grid-template-areas:none;margin-top:36px}.bento .t{grid-area:auto;min-height:0;flex-direction:column}.bento img{align-self:center;height:200px;margin:8px 0 -28px}}
 @media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
   .bento .t{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
   .bento .t img{animation:asomar linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
