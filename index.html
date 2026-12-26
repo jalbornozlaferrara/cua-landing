@@ -561,7 +561,7 @@ form.addEventListener('submit',async e=>{
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     /* Capturas de "¿Qué nos permite CUA?": se acercan desde el costado y crecen */
-    .row .pic img{animation:acercar linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    .row .pic img{animation:acercar linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
     .row .txt{animation:subir linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
     /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
