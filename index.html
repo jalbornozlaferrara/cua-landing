@@ -25,7 +25,7 @@ body{margin:0;font:16px/22px "Open Sans",system-ui,sans-serif;color:var(--ink);b
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
-h2{color:var(--navy);font-size:24px;line-height:33px;font-weight:700;text-align:center}
+h2{color:var(--navy);font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 30px;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--navy);transition:background .2s}
 .btn-p{background:var(--navy);color:#fff}.btn-p:hover{background:#0d2266}
 .btn-o{background:#fff;color:var(--navy);letter-spacing:.06em;font-size:15px}.btn-o:hover{background:var(--soft)}
@@ -37,7 +37,12 @@ h2{color:var(--navy);font-size:24px;line-height:33px;font-weight:700;text-align:
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <style>
-header{position:sticky;top:0;z-index:50;background:#fff}
+header{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s}
+.hd{transition:height .3s,margin .3s,box-shadow .3s,background .3s,border-radius .3s,max-width .3s}
+header.flota{background:transparent}
+header.flota .hd{height:72px;margin-top:12px;max-width:1120px;border-radius:18px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 8px 30px rgba(19,44,125,.14);padding:0 24px}
+header.flota .logo span{display:none}
+@media (max-width:900px){header.flota .hd{margin:8px 8px 0;height:64px}}
 .hd{max-width:1090px;margin:0 auto;padding:0 16px;height:100px;display:flex;align-items:center;gap:35px}
 .logo{display:block;text-decoration:none;width:146px;flex:none}
 .logo img{width:146px}
@@ -72,9 +77,9 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <main id="main">
 <style>
-.hero{max-width:1020px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,445px);gap:40px;align-items:center}
-.hero h1{color:var(--navy);font-size:30px;line-height:41px;font-weight:700;max-width:460px}
-.hero .sub{color:var(--blue);font-size:20px;line-height:27px;margin:14px 0 24px}
+.hero{max-width:1120px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,470px);gap:40px;align-items:center}
+.hero h1{color:var(--navy);font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:580px}
+.hero .sub{color:var(--blue);font-size:clamp(18px,1.8vw,22px);line-height:1.4;margin:18px 0 28px}
 .hero .btn{width:125px;padding:0}
 @media (max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:32px 16px 56px}.hero h1{margin:0 auto}.hero img{max-width:380px;margin:0 auto}}
 </style>
@@ -90,12 +95,12 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 <style>
 .about{max-width:1090px;margin:0 auto;padding:0 16px 100px;text-align:center}
 .about h2{margin-bottom:24px}
-.about .lead{max-width:760px;margin:0 auto;font-size:18px;line-height:27px;color:var(--ink)}
+.about .lead{max-width:800px;margin:0 auto;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:var(--ink)}
 .about .lead b{color:var(--navy)}
 .steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
-.steps li{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:24px 20px 26px}
+.steps li{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:24px 20px 26px}
 .steps svg{width:40px;height:40px;display:block}
-.steps h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:14px 0 8px}
+.steps h3{font-size:19px;line-height:1.3;font-weight:700;color:#000;margin:14px 0 8px}
 .steps p{font-size:14px;line-height:20px;color:var(--gray)}
 .about .note{margin-top:40px;color:var(--gray)}
 .about .note b{color:var(--ink);font-weight:600}
@@ -133,10 +138,10 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 <style>
 .who{background:var(--soft);padding:64px 16px 65px}
 .who .cards{max-width:993px;margin:63px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:63px}
-.card{background:#fff;border-radius:10px;box-shadow:var(--shadow)}
+.card{background:#fff;border-radius:20px;box-shadow:var(--shadow)}
 .who .card{padding:20px 40px 32px;min-height:504px}
 .who .card img{height:160px;width:auto;margin:0 auto}
-.who h3{font-size:20px;line-height:27px;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
+.who h3{font-size:22px;line-height:1.3;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
 .who h3 b{font-weight:700}
 .who ul{margin:0;padding-left:16px;color:var(--gray)}
 .who li::marker{font-size:12px}
@@ -178,7 +183,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .why .intro p{color:var(--gray)}
 .why .card{padding:19px 16px 24px;min-height:243px}
 .why .card img{width:44px;height:auto}
-.why h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:11px 0 16px}
+.why h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:11px 0 16px}
 .why .card p{font-size:14px;line-height:19px;color:var(--gray)}
 .why .card b{font-weight:600;color:#4a4a4a}
 @media (max-width:700px){.why{grid-template-columns:1fr;padding-top:56px}.why .intro{padding:0;text-align:center}.why h2{text-align:center}.why .card{min-height:0}}
@@ -212,9 +217,9 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <style>
 .feat{max-width:922px;margin:0 auto;padding:197px 16px 20px}
-.feat h2{font-size:20px;line-height:27px;margin-bottom:40px}
+.feat h2{margin-bottom:40px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;min-height:500px}
-.row h3{font-size:20px;line-height:27px;font-weight:400;color:var(--ink);margin-bottom:16px}
+.row h3{font-size:clamp(22px,2.2vw,28px);line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--navy);margin-bottom:16px}
 .row p{color:var(--gray)}
 .row img{width:100%;max-width:445px;margin:0 auto}
 .row.r .txt{order:2;text-align:right}
@@ -273,7 +278,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .acc .tabs{border-bottom:1px solid #dee2e6;height:51px}
 .acc .tab{display:inline-flex;align-items:center;justify-content:center;width:211px;height:51px;border-bottom:5px solid var(--navy);font-size:20px;line-height:30px;font-weight:600;color:#495057;padding-top:4px}
 .acc .k{color:var(--navy);font-size:12.8px;line-height:19.2px;font-weight:700;margin-top:29px}
-.acc h2{text-align:left;color:#483d3a;font-size:31.3px;line-height:37.5px;font-weight:400;margin-top:2px}
+.acc h2{text-align:left;color:#483d3a;font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:400;margin-top:2px}
 .acc h2 b{font-weight:700}
 .acc .tx p{color:#483d3a;line-height:24px;margin-top:25px}
 .acc .tx p+p{margin-top:16px}
@@ -303,7 +308,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <style>
 .faq{max-width:852px;margin:0 auto;padding:90px 16px 0}
-.faq .list{margin-top:80px;border:1px solid #e6e6e6;border-radius:8px;overflow:hidden;background:#fff}
+.faq .list{margin-top:64px;border:1px solid #e6e6e6;border-radius:20px;overflow:hidden;background:#fff}
 details{border-top:2px solid #f0f0f0}
 details:first-child{border-top:0}
 summary{list-style:none;cursor:pointer;min-height:53px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 28px 8px 15px;font-size:14px;line-height:19px;color:var(--ink)}
@@ -430,7 +435,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 <style>
 .contact{max-width:546px;margin:0 auto;padding:110px 16px 0;text-align:center}
 .contact .sub{color:var(--gray);margin:30px 0 61px}
-.contact form{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:10px 11px;display:grid;gap:10px;text-align:left}
+.contact form{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:10px 11px;display:grid;gap:10px;text-align:left}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .contact input:not([type=checkbox]),.contact textarea{width:100%;height:36px;font:16px/22px "Open Sans",sans-serif;color:var(--ink);padding:6px 13px;border:1px solid #a9a9a9;border-radius:6px;background:#fff}
 .contact textarea{height:106px;resize:vertical}
@@ -442,7 +447,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .hp{position:absolute;left:-5000px}
 .msg{text-align:center;font-size:14px;min-height:19px}
 .msg.ok{color:#127a3a}.msg.err{color:#b3261e}
-.news{color:var(--navy);font-weight:700;font-size:22px;line-height:30px;text-align:center;padding:115px 16px 85px}
+.news{color:var(--navy);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;text-align:center;padding:115px 16px 85px}
 </style>
 <section class="contact" id="contacto">
   <h2>Contactate con nosotros</h2>
@@ -499,6 +504,9 @@ const nav=document.querySelector('.hd'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 document.getElementById('year').textContent=new Date().getFullYear();
+const hdr=document.querySelector('header');
+const flotar=()=>hdr.classList.toggle('flota',scrollY>40);
+addEventListener('scroll',flotar,{passive:true});flotar();
 
 // FORM_ENDPOINT: URL del Google Apps Script publicado (apps-script/Code.gs). Vacío = modo borrador.
 const FORM_ENDPOINT='';
@@ -539,12 +547,14 @@ form.addEventListener('submit',async e=>{
     .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
     .acc .p3{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 20% cover 50%}
     .acc .art{view-timeline:--acc block}
+    h2{animation:tinta linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
   }
 }
 @keyframes acercar{from{opacity:0;transform:translateX(90px) scale(.82) rotate(4deg)}to{opacity:1;transform:none}}
 @keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
+@keyframes tinta{from{color:#9aa6c4}to{color:var(--navy)}}
 @keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
 /* Alternativa sin scroll-driven animations */
 .js-io .rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
