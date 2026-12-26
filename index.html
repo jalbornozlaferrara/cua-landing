@@ -8,291 +8,239 @@
 <meta name="description" content="CUA es la solución digital para la gestión de garantías inmobiliarias: certificados de alquiler, informes detallados y gestión de denuncias en un solo lugar.">
 <meta property="og:title" content="CUA · Certificado Único de Alquiler">
 <meta property="og:description" content="Sé tu propia garantía a la hora de alquilar.">
-<meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/hero.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/180x180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --navy:#14297a; --navy-2:#0f1f5e; --blue:#1b7fd8; --blue-soft:#eef4fd;
-  --ink:#1d2433; --muted:#5b6478; --line:#e3e8f2; --white:#fff;
-  --radius:14px; --shadow:0 10px 30px rgba(20,41,122,.08);
-  --wrap:1120px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:"Open Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.6;background:var(--white)}
+/* Medidas tomadas del boceto de Figma (frame "Boceto", 1274 px de ancho) */
+:root{--navy:#132c7d;--blue:#0f7dd6;--soft:#f3faff;--ink:#232323;--gray:#646464;--line:#dcdcdc;
+  --shadow:0 4px 24px rgba(0,0,0,.08)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px;color-scheme:light}
+body{margin:0;font:16px/22px "Open Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--blue)}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
-h1,h2,h3{color:var(--navy);line-height:1.25;margin:0 0 .5em}
-h2{font-size:clamp(1.5rem,2.6vw,2rem);text-align:center}
-section{padding:80px 0}
-.btn{display:inline-block;padding:.65em 1.4em;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;border:1.5px solid var(--navy);transition:.2s;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--navy);color:#fff}
-.btn-primary:hover{background:var(--navy-2)}
-.btn-ghost{background:#fff;color:var(--navy)}
-.btn-ghost:hover{background:var(--blue-soft)}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h2{color:var(--navy);font-size:24px;line-height:33px;font-weight:700;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 30px;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--navy);transition:background .2s}
+.btn-p{background:var(--navy);color:#fff}.btn-p:hover{background:#0d2266}
+.btn-o{background:#fff;color:var(--navy);letter-spacing:.06em;font-size:15px}.btn-o:hover{background:var(--soft)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px}
-
-/* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
-.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
-.logo b{font-size:1.9rem;letter-spacing:.12em;color:var(--navy);font-weight:700}
-.logo small{font-size:.62rem;color:var(--muted);margin-top:4px}
-.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
-.nav ul a{color:var(--ink);text-decoration:none;font-size:.95rem}
-.nav ul a:hover{color:var(--blue)}
-.nav .cta{display:flex;gap:10px}
-.menu-btn{display:none;background:none;border:0;font-size:1.6rem;color:var(--navy);cursor:pointer}
-
-/* Hero */
-.hero{padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:40px}
-.hero h1{font-size:clamp(1.9rem,4vw,2.8rem)}
-.hero p.lead{color:var(--blue);font-size:1.15rem;margin:0 0 1.6em}
-.hero-img{position:relative}
-.hero-img::before{content:"";position:absolute;inset:8% 6%;border-radius:50%;background:var(--blue-soft);z-index:-1}
-
-/* Qué es */
-.about p{max-width:820px;margin:0 auto 1em;text-align:center;color:var(--muted)}
-.about p.strong{color:var(--ink);font-weight:600}
-
-/* Para quién */
-.who{background:var(--blue-soft)}
-.cards2{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:40px}
-.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px}
-.card img{height:170px;width:auto;margin:0 auto 20px;object-fit:contain}
-.card h3{text-align:center;font-weight:400;color:var(--ink)}
-.card h3 b{color:var(--navy)}
-.card ul{padding-left:1.1em;margin:0;color:var(--muted)}
-.card li{margin:.35em 0}
-
-/* Por qué */
-.why .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr);gap:48px;align-items:center}
-.why h2{text-align:left}
-.why .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.feat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
-.feat svg{width:30px;height:30px;color:var(--blue);margin-bottom:10px}
-.feat h3{font-size:1rem}
-.feat p{font-size:.9rem;color:var(--muted);margin:0}
-.why .grid .feat:first-child{grid-column:2}
-.why .grid .feat:nth-child(2){grid-column:1;grid-row:2}
-
-/* Qué permite */
-.row{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:56px}
-.row:nth-child(even) .txt{order:2;text-align:right}
-.row img{max-height:420px;margin:0 auto}
-.row h3{font-size:1.25rem}
-.row p{color:var(--muted)}
-
-/* FAQ */
-.faq{background:var(--blue-soft)}
-.faq .list{max-width:820px;margin:40px auto 0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-details{border-bottom:1px solid var(--line)}
-details:last-child{border-bottom:0}
-summary{list-style:none;cursor:pointer;padding:18px 56px 18px 24px;position:relative;font-weight:600;color:var(--ink)}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:22px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/14px no-repeat;transition:.2s}
-details[open] summary::after{transform:rotate(180deg);background-color:var(--navy)}
-details[open] summary{background:var(--blue-soft)}
-.ans{padding:4px 24px 20px;color:var(--muted)}
-.ans p{margin:.6em 0}
-.ans ol{margin:.4em 0;padding-left:1.3em}
-.ans h4{margin:1em 0 .2em;color:var(--ink);font-size:.95rem}
-
-/* Contacto */
-.contact form{max-width:520px;margin:32px auto 0;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px;display:grid;gap:14px}
-.contact p.sub{text-align:center;color:var(--muted);margin:0}
-label{font-size:.85rem;font-weight:600;color:var(--ink)}
-input,textarea{width:100%;font:inherit;padding:.7em .9em;border:1px solid #cfd6e4;border-radius:8px;margin-top:4px}
-input:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
-textarea{min-height:120px;resize:vertical}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;font-weight:400;color:var(--muted)}
-.consent input{width:auto;margin-top:3px}
-.hp{position:absolute;left:-5000px}
-.form-msg{text-align:center;font-size:.9rem;min-height:1.2em;margin:0}
-.form-msg.ok{color:#127a3a}.form-msg.err{color:#b3261e}
-.news{text-align:center;color:var(--navy);font-weight:700;font-size:1.1rem;padding:0 0 64px}
-
-/* Footer */
-footer{background:var(--navy);color:#cfd8f5;padding:40px 0;font-size:.9rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px}
-footer .logo b{color:#fff}
-footer .logo small{color:#cfd8f5}
-footer h4{color:#fff;margin:0 0 10px;font-size:.95rem}
-footer ul{list-style:none;margin:0;padding:0}
-footer a{color:#cfd8f5;text-decoration:none}
-footer a:hover{color:#fff}
-footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:16px;font-size:.8rem}
-
-/* Placeholders pendientes */
-.todo{outline:2px dashed #f0a500;outline-offset:2px}
-
-@media (max-width:860px){
-  .nav ul,.nav .cta{display:none}
-  .menu-btn{display:block}
-  .nav.open ul,.nav.open .cta{display:flex;flex-direction:column;position:absolute;left:0;right:0;background:#fff;padding:16px 24px;gap:14px}
-  .nav.open ul{top:72px;border-bottom:1px solid var(--line)}
-  .nav.open .cta{top:calc(72px + 150px);border-bottom:1px solid var(--line)}
-  .hero .wrap,.cards2,.why .wrap,.row{grid-template-columns:1fr}
-  .hero{text-align:center}
-  .row .txt,.row:nth-child(even) .txt{order:0;text-align:left}
-  .why h2{text-align:center}
-  .why .grid{grid-template-columns:1fr}
-  .why .grid .feat:first-child,.why .grid .feat:nth-child(2){grid-column:auto;grid-row:auto}
-  section{padding:56px 0}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
-
+<style>
+header{position:sticky;top:0;z-index:50;background:#fff}
+.hd{max-width:1090px;margin:0 auto;padding:0 16px;height:100px;display:flex;align-items:center;gap:35px}
+.logo{display:block;text-decoration:none;width:146px;flex:none}
+.logo img{width:146px}
+.logo span{display:block;font-size:11px;line-height:15px;color:#4a4a4a;margin-top:8px;white-space:nowrap}
+.hd ul{display:flex;gap:59px;list-style:none;margin:0 0 0 auto;padding:0}
+.hd ul a{text-decoration:none;color:#000}.hd ul a:hover{color:var(--blue)}
+.hd .cta{display:flex;gap:34px}
+.hd .cta .btn-o{width:162px;padding:0}.hd .cta .btn-p{width:185px;padding:0}
+.menu{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;font-size:26px;color:var(--navy);cursor:pointer}
+@media (max-width:1060px){.hd ul{gap:28px}.hd .cta{gap:14px}.hd{gap:24px}}
+@media (max-width:900px){
+  .hd ul,.hd .cta{display:none}.menu{display:block}
+  .hd.open{flex-wrap:wrap;height:auto;padding-bottom:16px}
+  .hd.open ul,.hd.open .cta{display:flex;flex-direction:column;width:100%;margin:0;gap:14px}
+}
+</style>
 <header>
-  <nav class="wrap nav" aria-label="Principal">
-    <a class="logo" href="#inicio" aria-label="CUA, inicio"><b>CUA</b><small>Certificado Único de Alquiler</small></a>
+  <nav class="hd" aria-label="Principal">
+    <a class="logo" href="#inicio"><img src="assets/img/logo-cua.png" width="146" height="27" alt="CUA"><span>Certificado Único de Alquiler</span></a>
     <ul>
       <li><a href="#que-es">¿Qué es CUA?</a></li>
       <li><a href="#beneficios">Beneficios</a></li>
-      <li><a href="#faq">Preguntas frecuentes</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <div class="cta">
-      <a class="btn btn-ghost" href="https://app.cua.ar">Iniciar sesión</a>
-      <a class="btn btn-primary" href="https://app.cua.ar">Registrate gratis</a>
+      <a class="btn btn-o" href="https://app.cua.ar">Iniciar sesión</a>
+      <a class="btn btn-p" href="https://app.cua.ar">Registrate gratis</a>
     </div>
-    <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="menu" aria-label="Abrir menú" aria-expanded="false">☰</button>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="inicio">
-    <div class="wrap">
-      <div>
-        <h1>La solución para la gestión de garantías inmobiliarias</h1>
-        <p class="lead">Sé tu propia garantía a la hora de alquilar</p>
-        <a class="btn btn-primary" href="#que-es">Ver más</a>
-      </div>
-      <div class="hero-img">
-        <img src="assets/img/hero.webp" width="900" height="900" alt="Pantallas de la app CUA: informe detallado y denuncias de un certificado en curso">
-      </div>
-    </div>
-  </section>
+<style>
+.hero{max-width:1020px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,445px);gap:40px;align-items:center}
+.hero h1{color:var(--navy);font-size:30px;line-height:41px;font-weight:700;max-width:460px}
+.hero .sub{color:var(--blue);font-size:20px;line-height:27px;margin:14px 0 24px}
+.hero .btn{width:125px;padding:0}
+@media (max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:32px 16px 56px}.hero h1{margin:0 auto}.hero img{max-width:380px;margin:0 auto}}
+</style>
+<section class="hero" id="inicio">
+  <div>
+    <h1>La solución para la gestión de garantías inmobiliarias</h1>
+    <p class="sub">Sé tu propia garantía a la hora de alquilar</p>
+    <a class="btn btn-p" href="#que-es">Ver más</a>
+  </div>
+  <img src="assets/img/hero.webp" width="470" height="475" alt="Pantallas de la app CUA: informe detallado y denuncias de un certificado en curso">
+</section>
 
-  <section class="about" id="que-es">
-    <div class="wrap">
-      <h2>¿Qué es CUA?</h2>
-      <p class="strong">CUA es una solución digital multiplataforma que revolucionará el mercado inmobiliario de alquileres, ya que plantea un nuevo modelo que permite simplificar las gestiones inmobiliarias, a través de un Certificado Único de Alquiler, integrando todo en un único lugar.</p>
-      <p>Brinda seguridad y transparencia entre las partes, a través de la emisión de informes detallados, logrando disminuir las garantías necesarias al poseer una base histórica de comportamiento en alquileres previos.</p>
-      <p>La plataforma ofrece herramientas para gestionar denuncias de manera rápida y efectiva. Con esta plataforma, tanto propietarios, gestores como inquilinos podrán iniciar y resolver quejas o reclamos relacionadas con la propiedad o vinculado a la relación contractual. Esto reduce los riesgos y los conflictos entre las partes, ofreciendo una resolución amistosa y la intervención de CUA para mediar cualquier diferencia, brindando información legal y asesoramiento en temas relacionados con el alquiler de propiedades.</p>
-      <p>CUA también es una excelente opción para aquellos propietarios que quieren administrar sus propiedades de manera más eficiente.</p>
-    </div>
-  </section>
+<style>
+.about{max-width:1046px;margin:0 auto;padding:0 16px 100px;text-align:center}
+.about h2{margin-bottom:62px}
+.about p{color:var(--gray)}
+.about p.lead{color:var(--ink);font-weight:600;margin-bottom:22px}
+.about p.last{margin-top:22px}
+</style>
+<section class="about" id="que-es">
+  <h2>¿Qué es CUA?</h2>
+  <p class="lead">CUA es una solución digital multiplataforma que revolucionará el mercado inmobiliario de alquileres, ya que plantea un nuevo modelo que permite simplificar las gestiones inmobiliarias, a través de un Certificado Único de Alquiler, integrando todo en un único lugar.</p>
+  <p>Brinda seguridad y transparencia entre las partes, a través de la emisión de informes detallados, logrando disminuir las garantías necesarias al poseer una base histórica de comportamiento en alquileres previos.<br>La plataforma ofrece herramientas para gestionar denuncias de manera rápida y efectiva. Con esta plataforma, tanto propietarios, gestores como inquilinos podrán iniciar y resolver quejas o reclamos relacionadas con la propiedad o vinculado a las relaciones contractuales. Esto reduce los riesgos y los conflictos entre las partes, ofreciendo una resolución amistosa y la intervención de CUA para mediar cualquier diferencia, brindando información legal y asesoramiento en temas relacionados con el alquiler de propiedades.</p>
+  <p class="last">CUA también es una excelente opción para aquellos propietarios que quieren administrar sus propiedades de manera más eficiente.</p>
+</section>
 
-  <section class="who" id="beneficios">
-    <div class="wrap">
-      <h2>¿Para quién es CUA?</h2>
-      <div class="cards2">
-        <article class="card">
-          <img src="assets/img/propietarios.webp" width="600" height="309" alt="" loading="lazy">
-          <h3>Como <b>propietarios</b> podrás</h3>
-          <ul>
-            <li>Garantizar el cobro de deudas o daños al momento de finalizada la relación contractual.</li>
-            <li>Iniciar reclamos/denuncias en cualquier momento del contrato.</li>
-            <li>Generar informes detallados de comportamiento histórico de inquilinos.</li>
-            <li>Gestionar tus propiedades y delegar la administración a las inmobiliarias.</li>
-            <li>Acceder a alertas/notificaciones ante eventos del sistema.</li>
-          </ul>
-        </article>
-        <article class="card">
-          <img src="assets/img/inquilinos.webp" width="600" height="444" alt="" loading="lazy">
-          <h3>Como <b>inquilino</b> podrás</h3>
-          <ul>
-            <li>Evitar fraudes en el momento de alquilar, eligiendo propiedades que realmente existan y propietarios validados.</li>
-            <li>Disminuir las garantías de entrada.</li>
-            <li>Iniciar reclamos/denuncias de arreglos que correspondan al propietario.</li>
-            <li>Conocer el historial del propietario en relación a alquileres previos.</li>
-            <li>Pagar solo lo que te corresponde a una tasa de interés justa.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
+<style>
+.who{background:var(--soft);padding:64px 16px 65px}
+.who .cards{max-width:993px;margin:63px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:63px}
+.card{background:#fff;border-radius:10px;box-shadow:var(--shadow)}
+.who .card{padding:20px 40px 32px;min-height:504px}
+.who .card img{height:160px;width:auto;margin:0 auto}
+.who h3{font-size:20px;line-height:27px;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
+.who h3 b{font-weight:700}
+.who ul{margin:0;padding-left:16px;color:var(--gray)}
+.who li::marker{font-size:12px}
+@media (max-width:800px){.who .cards{grid-template-columns:1fr;gap:24px;margin-top:32px}.who .card{min-height:0;padding:20px 24px 28px}}
+</style>
+<section class="who" id="beneficios">
+  <h2>¿Para quién es CUA?</h2>
+  <div class="cards">
+    <article class="card">
+      <img src="assets/img/propietarios.webp" width="270" height="145" alt="" loading="lazy">
+      <h3>Como <b>propietarios</b> podrás</h3>
+      <ul>
+        <li>Garantizar el cobro de deudas o daños al momento de finalizada la relación contractual.</li>
+        <li>Iniciar reclamos/denuncias en cualquier momento del contrato.</li>
+        <li>Generar informes detallados de comportamiento histórico de inquilinos.</li>
+        <li>Gestionar tus propiedades y delegar la administración a las inmobiliarias.</li>
+        <li>Acceder a alertas/notificaciones ante eventos del sistema.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <img src="assets/img/inquilinos.webp" width="235" height="175" alt="" loading="lazy">
+      <h3>Como <b>inquilino</b> podrás</h3>
+      <ul>
+        <li>Evitar fraudes en el momento de alquilar, eligiendo propiedades que realmente existan y propietarios validados.</li>
+        <li>Disminuir las garantías de entrada.</li>
+        <li>Iniciar reclamos/denuncias de arreglos que correspondan al propietario.</li>
+        <li>Conocer el historial del propietario en relación a alquileres previos.</li>
+        <li>Pagar solo lo que te corresponde a una tasa de interés justa.</li>
+      </ul>
+    </article>
+  </div>
+</section>
 
-  <section class="why">
-    <div class="wrap">
-      <div>
-        <h2>¿Por qué elegir CUA?</h2>
-        <p>¡Descubrí más sobre la potencialidad de CUA!</p>
-      </div>
-      <div class="grid">
-        <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
-          <h3>Elimina las garantías</h3>
-          <p>Brinda <b>seguridad, confianza y transparencia</b> en las relaciones inquilinos-gestores-propietarios, permitiendo que el comportamiento histórico del propio inquilino sirva de garantía para contratos actuales y futuros.</p>
-        </div>
-        <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3l7 7-3 3-7-7zM9 8l7 7M3 21h10M11 11l-7 7"/></svg>
-          <h3>Gestiona denuncias</h3>
-          <p>Simplifica la <b>gestión de denuncias</b>, otorgando seguridad entre las partes al aportar evidencia objetiva para la resolución de conflictos.</p>
-        </div>
-        <div class="feat">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/></svg>
-          <h3>Evita fraudes</h3>
-          <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tu propiedad evitando fraudes con el uso de los datos. Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para su uso habitual como con fines turísticos.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+.why{max-width:810px;margin:0 auto;padding:84px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 31px}
+.why .intro{align-self:center;padding-left:16px}
+.why h2{text-align:left;margin-bottom:15px}
+.why .intro p{color:var(--gray)}
+.why .card{padding:19px 16px 24px;min-height:243px}
+.why .card img{width:44px;height:auto}
+.why h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:11px 0 16px}
+.why .card p{font-size:14px;line-height:19px;color:var(--gray)}
+.why .card b{font-weight:600;color:#4a4a4a}
+@media (max-width:700px){.why{grid-template-columns:1fr;padding-top:56px}.why .intro{padding:0;text-align:center}.why h2{text-align:center}.why .card{min-height:0}}
+</style>
+<section class="why">
+  <div class="intro">
+    <h2>¿Por qué elegir CUA?</h2>
+    <p>¡Descubre más sobre la potencialidad de CUA!</p>
+  </div>
+  <div class="card">
+    <img src="assets/img/ic-escudo.png" width="44" height="48" alt="">
+    <h3>Elimina las garantías</h3>
+    <p>Brinda <b>seguridad, confianza y transparencia</b> en las relaciones inquilinos-gestores-propietarios, permitiendo que el comportamiento histórico del propio inquilino sirva de garantía para contratos actuales y futuros.</p>
+  </div>
+  <div class="card">
+    <img src="assets/img/ic-denuncias.png" width="52" height="50" alt="">
+    <h3>Gestiona denuncias</h3>
+    <p>Simplifica la <b>gestión de denuncias</b>, otorgando seguridad entre las partes al aportar evidencia objetiva para la resolución de conflictos.</p>
+  </div>
+  <div class="card">
+    <img src="assets/img/ic-casa.png" width="50" height="48" alt="">
+    <h3>Evita fraudes</h3>
+    <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tus propiedades evitando fraudes con el uso de los datos.<br>Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para uso habitual como con fines turísticos.</p>
+  </div>
+</section>
 
-  <section class="features">
-    <div class="wrap">
-      <h2>¿Qué nos permite CUA?</h2>
-      <div class="row">
-        <div class="txt">
-          <h3>Emisión de informes detallados</h3>
-          <p>Como propietario/gestor podrás conocer el historial del comportamiento de los futuros inquilinos, detallando las denuncias activas e incidentes, otorgando seguridad en el momento de alquilar.</p>
-        </div>
-        <img src="assets/img/informes.webp" width="900" height="900" alt="Pantallas de solicitud de informe detallado" loading="lazy">
-      </div>
-      <div class="row">
-        <div class="txt">
-          <h3>Generación de CUA</h3>
-          <p>El <b>C</b>ertificado <b>Ú</b>nico de <b>A</b>lquiler es una herramienta que permite reforzar las relaciones entre inquilino-gestor-propietario, acompañando en el ciclo de vida completo del alquiler. El CUA otorga transparencia e integridad en el intercambio de información entre las partes, estableciendo validación del estado de la propiedad y contractuales, como también la posibilidad de accionar denuncias y agilizando la comunicación.</p>
-        </div>
-        <img src="assets/img/certificados-cua.webp" width="900" height="900" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy">
-      </div>
-      <div class="row">
-        <div class="txt">
-          <h3>Gestión de denuncias</h3>
-          <p>La existencia de CUAs activos otorga a las partes la posibilidad de iniciar reclamos/denuncias, a través del registro de evidencia objetiva sobre el estado de la propiedad antes, durante y después del alquiler. Asimismo, se podrá involucrar a la administración de CUA para mediar conflictos que requieran mayor nivel de análisis.</p>
-        </div>
-        <img src="assets/img/denuncias.webp" width="900" height="900" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy">
-      </div>
-      <div class="row">
-        <div class="txt">
-          <h3>Delega la administración a las inmobiliarias</h3>
-          <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
-        </div>
-        <img src="assets/img/delegar-inmobiliarias.webp" width="900" height="900" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy">
-      </div>
-      <div class="row">
-        <div class="txt">
-          <h3>Notificaciones</h3>
-          <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
-        </div>
-        <img src="assets/img/notificaciones.webp" width="900" height="900" alt="Correo de invitación de CUA en una computadora" loading="lazy">
-      </div>
+<style>
+.feat{max-width:922px;margin:0 auto;padding:197px 16px 60px}
+.feat h2{font-size:20px;line-height:27px;margin-bottom:40px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;min-height:500px}
+.row h3{font-size:20px;line-height:27px;font-weight:400;color:var(--ink);margin-bottom:16px}
+.row p{color:var(--gray)}
+.row img{width:100%;max-width:445px;margin:0 auto}
+.row.r .txt{order:2;text-align:right}
+@media (max-width:800px){.feat{padding-top:72px}.row{grid-template-columns:1fr;min-height:0;gap:16px;margin-bottom:48px}.row.r .txt{order:0;text-align:left}.row img{max-width:360px}}
+</style>
+<section class="feat">
+  <h2>¿Qué nos permite CUA?</h2>
+  <div class="row">
+    <div class="txt">
+      <h3>Emisión de informes detallados</h3>
+      <p>Como propietario/gestor podrás conocer el historial del comportamiento de los futuros inquilinos, detallando las denuncias activas e incidentes, otorgando seguridad en el momento de alquilar.</p>
     </div>
-  </section>
+    <img src="assets/img/informes.webp" width="395" height="450" alt="Pantallas de solicitud de informe detallado" loading="lazy">
+  </div>
+  <div class="row r">
+    <div class="txt">
+      <h3>Generación de CUA</h3>
+      <p>El <b>C</b>ertificado <b>Ú</b>nico de <b>A</b>lquiler es una herramienta que permite reforzar las relaciones entre inquilino-gestor-propietario, acompañando en el ciclo de vida completo del alquiler. El CUA otorga transparencia e integridad en el intercambio de información entre las partes, estableciendo validación del estado de la propiedad y contractuales, como también la posibilidad de accionar denuncias y agilizando la comunicación.</p>
+    </div>
+    <img src="assets/img/certificados.webp" width="335" height="445" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy">
+  </div>
+  <div class="row">
+    <div class="txt">
+      <h3>Gestión de denuncias</h3>
+      <p>La existencia de CUAs activos otorga a las partes la posibilidad de iniciar reclamos/denuncias, a través del registro de evidencia objetiva sobre el estado de la propiedad antes, durante y después del alquiler. Asimismo, se podrá involucrar a la administración de CUA para mediar conflictos que requieran mayor nivel de análisis.</p>
+    </div>
+    <img src="assets/img/denuncias.webp" width="410" height="430" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy">
+  </div>
+  <div class="row r">
+    <div class="txt">
+      <h3>Delega la administración a las inmobiliarias</h3>
+      <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
+    </div>
+    <img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy">
+  </div>
+  <div class="row">
+    <div class="txt">
+      <h3>Notificaciones</h3>
+      <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
+    </div>
+    <img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy">
+  </div>
+</section>
 
-  <section class="faq" id="faq">
-    <div class="wrap">
-      <h2>Preguntas frecuentes</h2>
-      <div class="list">
+<style>
+.faq{max-width:852px;margin:0 auto;padding:90px 16px 0}
+.faq .list{margin-top:80px;border:1px solid #e6e6e6;border-radius:8px;overflow:hidden;background:#fff}
+details{border-top:2px solid #f0f0f0}
+details:first-child{border-top:0}
+summary{list-style:none;cursor:pointer;min-height:53px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 28px 8px 15px;font-size:14px;line-height:19px;color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") center/18px no-repeat}
+details[open] summary::after{transform:rotate(180deg);background-color:var(--navy)}
+.ans{background:var(--soft);border-top:2px solid #f0f0f0;padding:10px 15px 12px;font-size:14px;line-height:19px;color:var(--ink)}
+.ans p{margin:.4em 0}
+.ans ol{margin:.3em 0;padding-left:1.3em}
+.ans h4{margin:.8em 0 .2em;font-size:14px}
+</style>
+<section class="faq" id="faq">
+  <h2>Preguntas frecuentes</h2>
+  <div class="list">
         <details open><summary>¿Qué es un CUA?</summary><div class="ans">
           <p>Es un Certificado Único de Alquiler el cual consiste en una entidad digital que es iniciada por el propietario y aprobado por el inquilino y se describen, A) datos de las partes, B) detalles del inmueble y C) detalles del acuerdo o contrato.</p>
         </div></details>
@@ -399,37 +347,59 @@ footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:1
         <details><summary>¿CUA suple el trabajo inmobiliario?</summary><div class="ans">
           <p>NO, en absoluto. Por el contrario, CUA es una herramienta de ayuda para el Corredor Inmobiliario. Los Agentes inmobiliarios tendrán cada vez más beneficios dentro de la plataforma.</p>
         </div></details>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section class="contact" id="contacto">
-    <div class="wrap">
-      <h2>Contactate con nosotros</h2>
-      <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
-      <form id="contact-form" novalidate>
-        <div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="100"></div>
-        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
-        <div><label for="f-tel">Teléfono <span style="font-weight:400">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
-        <div><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" required maxlength="3000"></textarea></div>
-        <input class="hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" id="f-consent" name="consentimiento" required>
-          <span>Acepto que CUA use estos datos solo para responder mi consulta, según la <a href="terminos.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a> (Ley 25.326).</span></label>
-        <button class="btn btn-primary" type="submit">Enviar</button>
-        <p class="form-msg" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-
-  <p class="news wrap">¡Quedate atento a las novedades de nuevas funcionalidades de CUA!</p>
+<style>
+.contact{max-width:546px;margin:0 auto;padding:110px 16px 0;text-align:center}
+.contact .sub{color:var(--gray);margin:30px 0 61px}
+.contact form{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:10px 11px;display:grid;gap:10px;text-align:left}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.contact input:not([type=checkbox]),.contact textarea{width:100%;height:36px;font:16px/22px "Open Sans",sans-serif;color:var(--ink);padding:6px 13px;border:1px solid #a9a9a9;border-radius:6px;background:#fff}
+.contact textarea{height:106px;resize:vertical}
+.contact ::placeholder{color:var(--ink);opacity:1}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:18px;color:var(--gray);padding:2px 2px 0}
+.consent input{margin-top:2px;width:16px;height:16px;flex:none}
+.consent a{color:var(--blue)}
+.contact .btn{width:111px;height:54px;padding:0;justify-self:center}
+.hp{position:absolute;left:-5000px}
+.msg{text-align:center;font-size:14px;min-height:19px}
+.msg.ok{color:#127a3a}.msg.err{color:#b3261e}
+.news{color:var(--navy);font-weight:700;font-size:22px;line-height:30px;text-align:center;padding:115px 16px 85px}
+</style>
+<section class="contact" id="contacto">
+  <h2>Contactate con nosotros</h2>
+  <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
+  <form id="contact-form" novalidate>
+    <label class="vh" for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" placeholder="Nombre" autocomplete="name" required maxlength="100">
+    <label class="vh" for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required maxlength="150">
+    <label class="vh" for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" placeholder="Teléfono" autocomplete="tel" maxlength="40">
+    <label class="vh" for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" placeholder="Mensaje" required maxlength="3000"></textarea>
+    <input class="hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="f-consent" name="consentimiento" required><span>Acepto que CUA use estos datos solo para responder mi consulta, según la <a href="terminos.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a> (Ley 25.326).</span></label>
+    <button class="btn btn-p" type="submit">Enviar</button>
+    <p class="msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<p class="news">¡Quédate atento a las novedades de nuevas funcionalidades de CUA!</p>
 </main>
 
+<style>
+footer{background:var(--navy);color:#fff}
+.ft{max-width:700px;margin:0 auto;padding:53px 16px 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;min-height:267px}
+.ft img{width:100px}
+.ft h4{font-size:14px;line-height:19px;font-weight:700;margin:0}
+.ft .redes{margin-top:31px}
+.ft .redes p{margin-top:12px;font-size:13px;color:#b8c0d8;border:1px dashed #f0a500;display:inline-block;padding:2px 6px}
+.ft ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
+.ft ul a{font-size:14px;line-height:19px;color:#c8cfe3;text-decoration:none}.ft ul a:hover{color:#fff}
+.ft .copy{grid-column:1/-1;font-size:12px;color:#b8c0d8;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;margin-top:8px}
+</style>
 <footer>
-  <div class="wrap">
+  <div class="ft">
     <div>
-      <a class="logo" href="#inicio"><b>CUA</b><small>Certificado Único de Alquiler</small></a>
-      <h4 style="margin-top:18px">Redes</h4>
-      <p class="todo" style="margin:0">Pendiente: enlaces a redes</p>
+      <img src="assets/img/logo-cua-blanco.png" width="100" height="18" alt="CUA">
+      <div class="redes"><h4>Redes</h4><p>Pendiente: enlaces a redes</p></div>
     </div>
     <div>
       <h4>Secciones</h4>
@@ -441,44 +411,36 @@ footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:1
         <li><a href="terminos.html#privacidad">Política de privacidad</a></li>
       </ul>
     </div>
-    <div>
-      <h4>Plataforma</h4>
-      <ul>
-        <li><a href="https://app.cua.ar">Iniciar sesión</a></li>
-        <li><a href="https://app.cua.ar">Registrate gratis</a></li>
-        <li><a href="mailto:contacto@cua.ar">contacto@cua.ar</a></li>
-      </ul>
-    </div>
-    <p class="copy">© <span id="year">2026</span> CUA · Certificado Único de Alquiler</p>
+    <p class="copy">© <span id="year">2026</span> CUA S.A.S · Certificado Único de Alquiler · <a href="mailto:contacto@cua.ar" style="color:#fff">contacto@cua.ar</a></p>
   </div>
 </footer>
 
 <script>
-// Menú móvil
-const nav=document.querySelector('.nav'),mb=document.querySelector('.menu-btn');
+{
+const nav=document.querySelector('.hd'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
-// Formulario de contacto.
-// FORM_ENDPOINT: URL del Google Apps Script publicado (ver apps-script/Code.gs). Vacío = modo demo.
+// FORM_ENDPOINT: URL del Google Apps Script publicado (apps-script/Code.gs). Vacío = modo borrador.
 const FORM_ENDPOINT='';
-const form=document.getElementById('contact-form'),msg=form.querySelector('.form-msg');
+const form=document.getElementById('contact-form'),msg=form.querySelector('.msg');
 form.addEventListener('submit',async e=>{
-  e.preventDefault();
-  msg.className='form-msg';
-  if(!form.checkValidity()){msg.textContent='Revisá los campos obligatorios y aceptá la política de privacidad.';msg.classList.add('err');form.reportValidity();return}
-  if(form.sitio_web.value){return} // anti-spam (honeypot)
-  const data=Object.fromEntries(new FormData(form));
-  const btn=form.querySelector('button');btn.disabled=true;msg.textContent='Enviando…';
+  e.preventDefault();msg.className='msg';
+  if(!form.checkValidity()){msg.textContent='Completá nombre, email y mensaje, y aceptá la política de privacidad.';msg.classList.add('err');form.reportValidity();return}
+  if(form.sitio_web.value)return;
+  const data=Object.fromEntries(new FormData(form)),btn=form.querySelector('button');
+  btn.disabled=true;msg.textContent='Enviando…';
   try{
-    if(!FORM_ENDPOINT){await new Promise(r=>setTimeout(r,600));msg.textContent='Borrador: el envío todavía no está conectado.';msg.classList.add('err');return}
+    if(!FORM_ENDPOINT){msg.textContent='Borrador: el envío todavía no está conectado.';msg.classList.add('err');return}
     await fetch(FORM_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)});
     form.reset();msg.textContent='¡Gracias! Recibimos tu consulta y te responderemos a la brevedad.';msg.classList.add('ok');
   }catch(err){msg.textContent='No pudimos enviar tu consulta. Escribinos a contacto@cua.ar.';msg.classList.add('err')}
   finally{btn.disabled=false}
 });
+}
 </script>
+
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
