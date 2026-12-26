@@ -283,13 +283,13 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 </style>
 <section class="acc" id="acceso">
   <div class="art" role="img" aria-label="Pasos en el celular: ingresar a app.cua.ar, elegir Agregar a inicio y abrir CUA como una aplicación más">
-    <img class="f f1" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
-    <img class="f f2" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
-    <img class="dt" src="assets/img/acceso/detalle.svg" width="12" height="17" alt="">
-    <img class="f f3" src="assets/img/acceso/marco-celular-3.webp" width="210" height="378" alt="">
-    <div class="scr s1"><img src="assets/img/acceso/paso-1-login.webp" width="426" height="922" alt="" loading="lazy"></div>
-    <div class="scr s2"><img src="assets/img/acceso/paso-2-agregar-inicio.webp" width="426" height="922" alt="" loading="lazy"></div>
-    <img class="s3" src="assets/img/acceso/paso-3-app-instalada.webp" width="426" height="922" alt="" loading="lazy">
+    <img class="f f1 p1" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="f f2 p2" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="dt p2" src="assets/img/acceso/detalle.svg" width="12" height="17" alt="">
+    <img class="f f3 p3" src="assets/img/acceso/marco-celular-3.webp" width="210" height="378" alt="">
+    <div class="scr s1 p1"><img src="assets/img/acceso/paso-1-login.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <div class="scr s2 p2"><img src="assets/img/acceso/paso-2-agregar-inicio.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <img class="s3 p3" src="assets/img/acceso/paso-3-app-instalada.webp" width="426" height="922" alt="" loading="lazy">
   </div>
   <div class="tx">
     <div class="tabs"><span class="tab">ANDROID&nbsp;&nbsp;/&nbsp;&nbsp;IOS</span></div>
@@ -519,6 +519,49 @@ form.addEventListener('submit',async e=>{
 }
 </script>
 
+<style>
+/* ===== Animaciones ligadas al scroll (rama feature/animaciones-scroll) =====
+   Navegadores con scroll-driven animations: la animación sigue al scroll (avanza y retrocede).
+   Resto: aparición suave una sola vez (IntersectionObserver, ver script).
+   Con "reducir movimiento" activado en el sistema no se anima nada. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* Capturas de "¿Qué nos permite CUA?": se acercan desde el costado y crecen */
+    .row img{animation:acercar linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+    .row.r img{animation-name:acercar-izq}
+    .row .txt{animation:subir linear both;animation-timeline:view();animation-range:entry 10% cover 35%}
+    /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
+    .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
+    /* Tarjetas */
+    .card,.steps li{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    /* Instalación: los tres celulares llegan escalonados */
+    .acc .p1{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 0% cover 35%}
+    .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
+    .acc .p3{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 20% cover 50%}
+    .acc .art{view-timeline:--acc block}
+  }
+}
+@keyframes acercar{from{opacity:0;transform:translateX(90px) scale(.82) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
+@keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+/* Alternativa sin scroll-driven animations */
+.js-io .rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.js-io .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-io .rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{
+  if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js-io');
+    const els=document.querySelectorAll('.row img,.row .txt,.card,.steps li,.acc .art');
+    els.forEach(e=>e.classList.add('rv'));
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+    els.forEach(e=>io.observe(e));
+  }
+}
+</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
