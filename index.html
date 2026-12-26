@@ -99,10 +99,11 @@ header.flota .logo span{display:none}
 .about h2{margin-bottom:24px}
 .about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
-.proc{position:relative;list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;text-align:left;view-timeline:--proc block}
-.proc .track,.proc .bar{position:absolute;top:23px;left:24px;right:calc((100% - 84px)/4 - 24px);height:3px;border-radius:3px}
-.proc .track{background:#dde6f6}
-.proc .bar{background:var(--navy);transform-origin:left center}
+.procw{position:relative;margin-top:64px;view-timeline:--proc block}
+.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;text-align:left}
+.procw .track,.procw .bar{position:absolute;top:23px;left:24px;right:calc((100% - 84px)/4 - 24px);height:3px;border-radius:3px}
+.procw .track{background:#dde6f6}
+.procw .bar{background:var(--navy);transform-origin:left center}
 .proc li{position:relative}
 .proc .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:var(--navy);color:#fff;border:2px solid var(--navy)}
 .proc h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:18px 0 8px}
@@ -111,28 +112,30 @@ header.flota .logo span{display:none}
 .chip.ok{background:#e7f6ec;color:#1d6b38;border-color:#c6e8d1}
 @media (max-width:860px){
   @keyframes llenar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .proc{grid-template-columns:1fr;gap:32px;margin-top:40px}
-  .proc .track,.proc .bar{top:24px;bottom:24px;left:23px;right:auto;width:3px;height:auto;transform-origin:center top}
+  .procw{margin-top:40px}
+  .proc{grid-template-columns:1fr;gap:32px}
+  .procw .track,.procw .bar{top:24px;bottom:24px;left:23px;right:auto;width:3px;height:auto;transform-origin:center top}
   .proc li{padding-left:72px}
   .proc .dot{position:absolute;left:0;top:0}
   .proc h3{margin-top:10px}
 }
 .about .note{margin-top:40px;color:var(--gray)}
 .about .note b{color:var(--ink);font-weight:600}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}.about .lead{font-size:16px;line-height:24px}}
+@media (max-width:560px){.about .lead{font-size:16px;line-height:24px}}
 </style>
 <section class="about" id="que-es">
   <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
+  <div class="procw">
+  <span class="track" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
   <ol class="proc">
-    <span class="track" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
     <li><span class="dot" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></li>
     <li><span class="dot" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></li>
     <li><span class="dot" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></li>
     <li><span class="dot" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></li>
   </ol>
+  </div>
   <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
 
@@ -564,7 +567,7 @@ form.addEventListener('submit',async e=>{
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
     /* Tarjetas */
     .card{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-    .proc .bar{animation:llenar linear both;animation-timeline:--proc;animation-range:cover 20% cover 50%}
+    .procw .bar{animation:llenar linear both;animation-timeline:--proc;animation-range:cover 20% cover 50%}
     .proc .dot{animation:prender linear both;animation-timeline:--proc}
     .proc li:nth-of-type(1) .dot{animation-range:cover 18% cover 22%}
     .proc li:nth-of-type(2) .dot{animation-range:cover 28% cover 32%}
