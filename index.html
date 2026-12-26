@@ -99,11 +99,24 @@ header.flota .logo span{display:none}
 .about h2{margin-bottom:24px}
 .about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
-.steps li{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:24px 20px 26px}
-.steps svg{width:44px;height:44px;display:block;padding:9px;border-radius:12px;background:#e9f0fc;box-sizing:border-box;width:52px;height:52px}
-.steps h3{font-size:19px;line-height:1.3;font-weight:700;color:#000;margin:14px 0 8px}
-.steps p{font-size:14px;line-height:20px;color:var(--gray)}
+.proc{position:relative;list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;text-align:left;view-timeline:--proc block}
+.proc .track,.proc .bar{position:absolute;top:23px;left:24px;right:calc((100% - 84px)/4 - 24px);height:3px;border-radius:3px}
+.proc .track{background:#dde6f6}
+.proc .bar{background:var(--navy);transform-origin:left center}
+.proc li{position:relative}
+.proc .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.proc h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:18px 0 8px}
+.proc p{font-size:15px;line-height:1.55;color:var(--gray)}
+.proc .chip{margin-top:14px}
+.chip.ok{background:#e7f6ec;color:#1d6b38;border-color:#c6e8d1}
+@media (max-width:860px){
+  @keyframes llenar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .proc{grid-template-columns:1fr;gap:32px;margin-top:40px}
+  .proc .track,.proc .bar{top:24px;bottom:24px;left:23px;right:auto;width:3px;height:auto;transform-origin:center top}
+  .proc li{padding-left:72px}
+  .proc .dot{position:absolute;left:0;top:0}
+  .proc h3{margin-top:10px}
+}
 .about .note{margin-top:40px;color:var(--gray)}
 .about .note b{color:var(--ink);font-weight:600}
 @media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -113,27 +126,12 @@ header.flota .logo span{display:none}
   <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
-  <ol class="steps">
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M12 10v6"/></svg>
-      <h3>Se crea entre las partes</h3>
-      <p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-5h6v5"/></svg>
-      <h3>Todo queda registrado</h3>
-      <p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.01"/></svg>
-      <h3>Reclamos con respaldo</h3>
-      <p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <h3>Tu historial te avala</h3>
-      <p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p>
-    </li>
+  <ol class="proc">
+    <span class="track" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
+    <li><span class="dot" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></li>
+    <li><span class="dot" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></li>
+    <li><span class="dot" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></li>
+    <li><span class="dot" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></li>
   </ol>
   <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
@@ -565,8 +563,14 @@ form.addEventListener('submit',async e=>{
     /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
     /* Tarjetas */
-    .card,.steps li{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-    .steps svg,.steps h3{animation:encender linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    .card{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    .proc .bar{animation:llenar linear both;animation-timeline:--proc;animation-range:cover 20% cover 50%}
+    .proc .dot{animation:prender linear both;animation-timeline:--proc}
+    .proc li:nth-of-type(1) .dot{animation-range:cover 18% cover 22%}
+    .proc li:nth-of-type(2) .dot{animation-range:cover 28% cover 32%}
+    .proc li:nth-of-type(3) .dot{animation-range:cover 38% cover 42%}
+    .proc li:nth-of-type(4) .dot{animation-range:cover 47% cover 51%}
+    .proc li h3,.proc li p,.proc li .chip{animation:encender linear both;animation-timeline:--proc;animation-range:cover 15% cover 45%}
     /* Instalación: los tres celulares llegan escalonados */
     .acc .p1{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 0% cover 35%}
     .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
@@ -580,6 +584,8 @@ form.addEventListener('submit',async e=>{
 @keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
+@keyframes llenar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes prender{from{background:#fff;color:#9aa6c4;border-color:#cfdaf0;transform:scale(.88)}to{background:var(--navy);color:#fff;border-color:var(--navy);transform:none}}
 @keyframes encender{from{filter:grayscale(1);opacity:.35}to{filter:none;opacity:1}}
 @keyframes tinta{from{color:#9aa6c4}to{color:var(--navy)}}
 @keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
@@ -592,7 +598,7 @@ form.addEventListener('submit',async e=>{
 {
   if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-io');
-    const els=document.querySelectorAll('.row,.card,.steps li,.acc .art');
+    const els=document.querySelectorAll('.row,.card,.proc li,.acc .art');
     els.forEach(e=>e.classList.add('rv'));
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
     els.forEach(e=>io.observe(e));
