@@ -88,17 +88,46 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 </section>
 
 <style>
-.about{max-width:1046px;margin:0 auto;padding:0 16px 100px;text-align:center}
-.about h2{margin-bottom:62px}
-.about p{color:var(--gray)}
-.about p.lead{color:var(--ink);font-weight:600;margin-bottom:22px}
-.about p.last{margin-top:22px}
+.about{max-width:1090px;margin:0 auto;padding:0 16px 100px;text-align:center}
+.about h2{margin-bottom:24px}
+.about .lead{max-width:760px;margin:0 auto;font-size:18px;line-height:27px;color:var(--ink)}
+.about .lead b{color:var(--navy)}
+.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
+.steps li{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:24px 20px 26px}
+.steps svg{width:40px;height:40px;display:block}
+.steps h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:14px 0 8px}
+.steps p{font-size:14px;line-height:20px;color:var(--gray)}
+.about .note{margin-top:40px;color:var(--gray)}
+.about .note b{color:var(--ink);font-weight:600}
+@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.about .lead{font-size:16px;line-height:24px}}
 </style>
 <section class="about" id="que-es">
   <h2>¿Qué es CUA?</h2>
-  <p class="lead">CUA es una solución digital multiplataforma que revolucionará el mercado inmobiliario de alquileres, ya que plantea un nuevo modelo que permite simplificar las gestiones inmobiliarias, a través de un Certificado Único de Alquiler, integrando todo en un único lugar.</p>
-  <p>Brinda seguridad y transparencia entre las partes, a través de la emisión de informes detallados, logrando disminuir las garantías necesarias al poseer una base histórica de comportamiento en alquileres previos.<br>La plataforma ofrece herramientas para gestionar denuncias de manera rápida y efectiva. Con esta plataforma, tanto propietarios, gestores como inquilinos podrán iniciar y resolver quejas o reclamos relacionadas con la propiedad o vinculado a las relaciones contractuales. Esto reduce los riesgos y los conflictos entre las partes, ofreciendo una resolución amistosa y la intervención de CUA para mediar cualquier diferencia, brindando información legal y asesoramiento en temas relacionados con el alquiler de propiedades.</p>
-  <p class="last">CUA también es una excelente opción para aquellos propietarios que quieren administrar sus propiedades de manera más eficiente.</p>
+  <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
+  <ol class="steps">
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M12 10v6"/></svg>
+      <h3>Se crea entre las partes</h3>
+      <p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-5h6v5"/></svg>
+      <h3>Todo queda registrado</h3>
+      <p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.01"/></svg>
+      <h3>Reclamos con respaldo</h3>
+      <p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3>Tu historial te avala</h3>
+      <p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p>
+    </li>
+  </ol>
+  <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
 
 <style>
