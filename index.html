@@ -20,7 +20,7 @@
 :root{--navy:#132c7d;--blue:#0f7dd6;--soft:#f3faff;--ink:#232323;--gray:#646464;--line:#dcdcdc;
   --shadow:0 4px 24px rgba(0,0,0,.08)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px;color-scheme:light}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:100px;color-scheme:light}
 body{margin:0;font:16px/22px "Open Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -49,13 +49,13 @@ header.flota .logo span{display:none}
 .logo{display:block;text-decoration:none;width:146px;flex:none}
 .logo img{width:146px}
 .logo span{display:block;font-size:11px;line-height:15px;color:#4a4a4a;margin-top:8px;white-space:nowrap}
-.hd ul{display:flex;gap:59px;list-style:none;margin:0 0 0 auto;padding:0}
+.hd ul{display:flex;gap:28px;white-space:nowrap;list-style:none;margin:0 0 0 auto;padding:0}
 .hd ul a{text-decoration:none;color:#000}.hd ul a:hover{color:var(--blue)}
-.hd .cta{display:flex;gap:34px}
-.hd .cta .btn-o{width:162px;padding:0}.hd .cta .btn-p{width:185px;padding:0}
+.hd .cta{display:flex;gap:12px}
+.hd .cta .btn{padding:0 18px;white-space:nowrap}
 .menu{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;font-size:26px;color:var(--navy);cursor:pointer}
-@media (max-width:1060px){.hd ul{gap:28px}.hd .cta{gap:14px}.hd{gap:24px}}
-@media (max-width:900px){
+@media (max-width:1060px){.hd ul{gap:20px}.hd .cta{gap:14px}.hd{gap:24px}}
+@media (max-width:1000px){
   .hd ul,.hd .cta{display:none}.menu{display:block}
   .hd.open{flex-wrap:wrap;height:auto;padding-bottom:16px}
   .hd.open ul,.hd.open .cta{display:flex;flex-direction:column;width:100%;margin:0;gap:14px}
@@ -65,9 +65,10 @@ header.flota .logo span{display:none}
   <nav class="hd" aria-label="Principal">
     <a class="logo" href="#inicio"><img src="assets/img/logo-cua.png" width="146" height="27" alt="CUA"><span>Certificado Único de Alquiler</span></a>
     <ul>
-      <li><a href="#que-es">¿Qué es CUA?</a></li>
-      <li><a href="#beneficios">Beneficios</a></li>
-      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#que-es">Cómo funciona</a></li>
+      <li><a href="#para-quien">Para quién</a></li>
+      <li><a href="#funcionalidades">Funcionalidades</a></li>
+      <li><a href="#faq">Preguntas</a></li>
     </ul>
     <div class="cta">
       <a class="btn btn-o" href="https://app.cua.ar">Iniciar sesión</a>
@@ -81,21 +82,51 @@ header.flota .logo span{display:none}
 <style>
 .hero{max-width:1120px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,470px);gap:40px;align-items:center}
 .hero h1{color:var(--navy);font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:580px}
-.hero .sub{color:var(--blue);font-size:clamp(18px,1.8vw,22px);line-height:1.4;margin:18px 0 28px}
-.hero .btn{width:125px;padding:0}
-@media (max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:32px 16px 56px}.hero h1{margin:0 auto}.hero img{max-width:380px;margin:0 auto}}
+.hero .sub{color:var(--gray);font-size:clamp(17px,1.6vw,20px);line-height:1.55;margin:20px 0 30px;max-width:540px}
+.hero .sub b{color:var(--navy)}
+.hero .acciones{display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn{padding:0 26px;height:46px}
+.hero .gratis{margin-top:14px;font-size:14px;color:var(--gray)}
+.hero .gratis b{color:#1d6b38}
+@media (max-width:800px){.hero .acciones{justify-content:center}.hero .sub{margin-left:auto;margin-right:auto}}
+@media (max-width:800px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;padding:32px 16px 56px}.hero h1{margin:0 auto}.hero img{width:100%;max-width:380px;margin:0 auto}}
 </style>
 <section class="hero" id="inicio">
   <div>
-    <h1>La solución para la gestión de garantías inmobiliarias</h1>
-    <p class="sub">Sé tu propia garantía a la hora de alquilar</p>
-    <a class="btn btn-p" href="#que-es">Ver más</a>
+    <h1>Sé tu propia garantía a la hora de alquilar</h1>
+    <p class="sub">CUA registra cada alquiler y lo convierte en <b>tu historial</b>: una relación más clara y segura para las dos partes.</p>
+    <div class="acciones"><a class="btn btn-p" href="https://app.cua.ar">Registrate gratis</a><a class="btn btn-o" href="#que-es">Cómo funciona</a></div>
+    <p class="gratis"><b>✓</b> Emisión de CUA gratuita en la versión de lanzamiento.</p>
   </div>
   <img src="assets/img/hero.webp" width="470" height="475" alt="Pantallas de la app CUA: informe detallado y denuncias de un certificado en curso">
 </section>
 
 <style>
-.about{max-width:1090px;margin:0 auto;padding:0 16px 100px;text-align:center}
+.prob{background:var(--navy);color:#fff;padding:96px 16px;text-align:center}
+.prob .chip{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+.prob h2{color:#fff}
+.prob ul{list-style:none;margin:56px auto 0;padding:0;max-width:1090px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:left}
+.prob li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:28px}
+.prob li svg{color:#7fc0f5}
+.prob h3{font-size:20px;line-height:1.3;margin:14px 0 8px}
+.prob p{color:#c9d3ee;font-size:15px;line-height:1.6}
+.prob .cierre{max-width:760px;margin:48px auto 0;font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:#fff}
+.prob .cierre b{color:#7fc0f5}
+@media (max-width:800px){.prob{padding:64px 16px}.prob ul{grid-template-columns:1fr;margin-top:32px}}
+</style>
+<section class="prob" id="problema">
+  <div class="sec-chip"><span class="chip">El problema</span></div>
+  <h2>Alquilar hoy es difícil para las dos partes</h2>
+  <ul>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg><h3>Para el inquilino</h3><p>Garantía propietaria, seguro de caución, recibos de sueldo: requisitos difíciles de reunir y costosos, aunque siempre hayas cumplido.</p></li>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><h3>Para el propietario</h3><p>Poca información sobre a quién le alquila y la incertidumbre de deudas o daños al terminar el contrato.</p></li>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h3>Para los dos</h3><p>Reclamos que se pierden en mensajes y llamados, sin registro ni evidencia de lo que se acordó.</p></li>
+  </ul>
+  <p class="cierre">CUA ordena esa relación y la convierte en <b>un historial que te respalda</b>.</p>
+</section>
+
+<style>
+.about{max-width:1090px;margin:0 auto;padding:100px 16px 100px;text-align:center}
 .about h2{margin-bottom:24px}
 .about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
@@ -136,89 +167,60 @@ header.flota .logo span{display:none}
 </section>
 
 <style>
-.who{background:var(--soft);padding:64px 16px 65px}
-.who .cards{max-width:993px;margin:63px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:63px}
+.who{background:var(--soft);padding:88px 16px}
+.who .cards{max-width:1090px;margin:56px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:#fff;border-radius:20px;box-shadow:var(--shadow)}
-.who .card{padding:20px 40px 32px;min-height:504px}
-.who .card img{height:160px;width:auto;margin:0 auto}
-.who h3{font-size:22px;line-height:1.3;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
-.who h3 b{font-weight:700}
-.who ul{margin:0;padding-left:16px;color:var(--gray)}
-.who li::marker{font-size:12px}
-@media (max-width:800px){.who .cards{grid-template-columns:1fr;gap:24px;margin-top:32px}.who .card{min-height:0;padding:20px 24px 28px}}
+.who .card{padding:32px 28px;text-align:left}
+.who .card svg{color:var(--blue)}
+.who h3{font-size:24px;line-height:1.25;font-weight:700;color:var(--navy);margin:16px 0 6px}
+.who .bajada{color:var(--ink);font-weight:600;margin-bottom:16px}
+.who ul{margin:0;padding:0;list-style:none;display:grid;gap:12px;color:var(--gray);font-size:15px;line-height:1.55}
+.who li{position:relative;padding-left:26px}
+.who li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#e7f6ec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d6b38' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (max-width:900px){.who .cards{grid-template-columns:1fr;max-width:560px;margin-top:32px}.who{padding:64px 16px}}
 </style>
-<section class="who" id="beneficios">
+<section class="who" id="para-quien">
   <div class="sec-chip"><span class="chip">Para quién</span></div>
-  <h2>¿Para quién es CUA?</h2>
+  <h2>Pensado para cada parte del alquiler</h2>
   <div class="cards">
     <article class="card">
-      <img src="assets/img/propietarios.webp" width="270" height="145" alt="" loading="lazy">
-      <h3>Como <b>propietarios</b> podrás</h3>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>
+      <h3>Propietarios</h3>
+      <p class="bajada">Alquilá sabiendo a quién.</p>
       <ul>
-        <li>Garantizar el cobro de deudas o daños al momento de finalizada la relación contractual.</li>
-        <li>Iniciar reclamos/denuncias en cualquier momento del contrato.</li>
-        <li>Generar informes detallados de comportamiento histórico de inquilinos.</li>
-        <li>Gestionar tus propiedades y delegar la administración a las inmobiliarias.</li>
-        <li>Acceder a alertas/notificaciones ante eventos del sistema.</li>
+        <li>Pedí el informe detallado del historial de un inquilino antes de alquilar.</li>
+        <li>Registrá el estado del inmueble y del acuerdo en un solo lugar.</li>
+        <li>Iniciá reclamos con evidencia en cualquier momento del contrato.</li>
+        <li>Delegá la administración de tus propiedades en una inmobiliaria.</li>
       </ul>
     </article>
     <article class="card">
-      <img src="assets/img/inquilinos.webp" width="235" height="175" alt="" loading="lazy">
-      <h3>Como <b>inquilino</b> podrás</h3>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+      <h3>Inquilinos</h3>
+      <p class="bajada">Que tu buen historial valga.</p>
       <ul>
-        <li>Evitar fraudes en el momento de alquilar, eligiendo propiedades que realmente existan y propietarios validados.</li>
-        <li>Disminuir las garantías de entrada.</li>
-        <li>Iniciar reclamos/denuncias de arreglos que correspondan al propietario.</li>
-        <li>Conocer el historial del propietario en relación a alquileres previos.</li>
-        <li>Pagar solo lo que te corresponde a una tasa de interés justa.</li>
+        <li>Que tu buen historial te abra puertas en el próximo alquiler.</li>
+        <li>Conocé el historial del propietario en alquileres anteriores.</li>
+        <li>Avisá roturas o arreglos a cargo del propietario y que quede registrado.</li>
+        <li>Alquilá con más seguridad, con propiedades y propietarios validados.</li>
+      </ul>
+    </article>
+    <article class="card">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-4h6v4"/><path d="M8 9h2M14 9h2M8 13h2M14 13h2"/></svg>
+      <h3>Inmobiliarias</h3>
+      <p class="bajada">Una herramienta para el corredor.</p>
+      <ul>
+        <li>Gestioná las propiedades que te delegan los propietarios.</li>
+        <li>Iniciá CUAs y seguí su estado desde la app.</li>
+        <li>Sumá respaldo a cada operación con el historial de las partes.</li>
+        <li>CUA no reemplaza tu trabajo: lo complementa.</li>
       </ul>
     </article>
   </div>
 </section>
 
 <style>
-.why{max-width:810px;margin:0 auto;padding:84px 16px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 31px}
-.why .intro{grid-column:1/-1;text-align:center;margin-bottom:8px}
-.why h2{margin-bottom:15px}
-.why .ic{display:block}
-.why .intro p{color:var(--gray)}
-.why .card{padding:19px 16px 24px;min-height:243px}
-.why .card img{width:44px;height:auto}
-.why h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:11px 0 16px}
-.why .card p{font-size:14px;line-height:19px;color:var(--gray)}
-.why .card b{font-weight:600;color:#4a4a4a}
-@media (max-width:700px){.why{grid-template-columns:1fr;padding-top:56px}.why .intro{padding:0;text-align:center}.why h2{text-align:center}.why .card{min-height:0}}
-</style>
-<section class="why">
-  <div class="intro">
-    <div class="sec-chip"><span class="chip">Beneficios</span></div>
-    <h2>¿Por qué elegir CUA?</h2>
-    <p>¡Descubre más sobre la potencialidad de CUA!</p>
-  </div>
-  <div class="card">
-    <img src="assets/img/ic-escudo.png" width="44" height="48" alt="">
-    <h3>Elimina las garantías</h3>
-    <p>Brinda <b>seguridad, confianza y transparencia</b> en las relaciones inquilinos-gestores-propietarios, permitiendo que el comportamiento histórico del propio inquilino sirva de garantía para contratos actuales y futuros.</p>
-  </div>
-  <div class="card">
-    <img src="assets/img/ic-denuncias.png" width="52" height="50" alt="">
-    <h3>Gestiona denuncias</h3>
-    <p>Simplifica la <b>gestión de denuncias</b>, otorgando seguridad entre las partes al aportar evidencia objetiva para la resolución de conflictos.</p>
-  </div>
-  <div class="card">
-    <img src="assets/img/ic-casa.png" width="50" height="48" alt="">
-    <h3>Evita fraudes</h3>
-    <p>Como <b>propietario/gestor</b>, CUA te permitirá administrar tus propiedades evitando fraudes con el uso de los datos.</p>
-  </div>
-  <div class="card">
-    <svg class="ic" width="44" height="48" viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3.5h7l1 2.5H20v14H4V6h3.5z"/><path d="M8.5 13l2.5 2.5 4.5-5"/></svg>
-    <h3>Respaldo</h3>
-    <p>Como <b>inquilino</b> estarás seguro de que la propiedad existe y está disponible, tanto para uso habitual como con fines turísticos.</p>
-  </div>
-</section>
-
-<style>
-.feat{max-width:1000px;margin:0 auto;padding:160px 16px 40px}
+.feat{max-width:1000px;margin:0 auto;padding:110px 16px 40px}
 .feat h2{margin-bottom:40px}
 /* Filas en blanco que se apilan al scrollear (sticky); la sombra superior marca la superposición */
 .row{position:sticky;top:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;min-height:520px;margin-bottom:24px;padding:24px 32px;background:#fff;border-radius:28px;box-shadow:0 -14px 28px -20px rgba(19,44,125,.22)}
@@ -236,9 +238,9 @@ header.flota .logo span{display:none}
   .row img{max-width:340px}
 }
 </style>
-<section class="feat">
+<section class="feat" id="funcionalidades">
   <div class="sec-chip"><span class="chip">Funcionalidades</span></div>
-  <h2>¿Qué nos permite CUA?</h2>
+  <h2>Todo lo que podés hacer con CUA</h2>
   <div class="row">
     <div class="txt">
       <span class="chip">Informes</span>
@@ -266,7 +268,7 @@ header.flota .logo span{display:none}
   <div class="row r">
     <div class="txt">
       <span class="chip">Inmobiliarias</span>
-      <h3>Delega la administración a las inmobiliarias</h3>
+      <h3>Delegá la administración a una inmobiliaria</h3>
       <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
     </div>
     <div class="pic"><img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy"></div>
@@ -279,6 +281,26 @@ header.flota .logo span{display:none}
     </div>
     <div class="pic"><img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy"></div>
   </div>
+</section>
+
+<style>
+.conf{max-width:1090px;margin:0 auto;padding:110px 16px 40px;text-align:center}
+.conf ul{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
+.conf li svg{color:var(--blue)}
+.conf h3{font-size:18px;line-height:1.3;color:var(--ink);margin:12px 0 6px}
+.conf p{font-size:15px;line-height:1.55;color:var(--gray)}
+@media (max-width:900px){.conf ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.conf ul{grid-template-columns:1fr}.conf{padding-top:72px}}
+</style>
+<section class="conf" id="confianza">
+  <div class="sec-chip"><span class="chip">Confianza</span></div>
+  <h2>Reglas claras para las dos partes</h2>
+  <ul>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg><h3>Complementa el contrato</h3><p>CUA no reemplaza el contrato de alquiler ni el trabajo de la inmobiliaria: los refuerza.</p></li>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><h3>Evidencia y plazos</h3><p>Cada reclamo se apoya en documentación, y hay 60 días para regularizarlo antes de que afecte el historial.</p></li>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9 12l2 2 4-4"/></svg><h3>Mediación</h3><p>Si las partes no se ponen de acuerdo, la administración de CUA puede intervenir.</p></li>
+    <li><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><h3>Datos protegidos</h3><p>Tratamos tus datos según la Ley 25.326 y nuestra <a href="terminos.html#privacidad">Política de privacidad</a>.</p></li>
+  </ul>
 </section>
 
 <style>
@@ -317,7 +339,7 @@ header.flota .logo span{display:none}
     <div class="tabs"><span class="tab">ANDROID&nbsp;&nbsp;/&nbsp;&nbsp;IOS</span></div>
     <p class="k"><span class="chip">Instalación</span></p>
     <h2>¿Cómo instalo acceso a <b>CUA</b>?</h2>
-    <p>Para utilizar la aplicación sólo necesitas ingresar al link: <a href="https://app.cua.ar">https://www.app.cua.ar</a>, <b>agregar CUA a la pantalla principal o al inicio, dependiendo el sistema operativo que tengas</b> y ya podes comenzar a gestionar tus alquileres. ¡Instalación rápida y fácil!</p>
+    <p>Para utilizar la aplicación solo necesitás ingresar al link: <a href="https://app.cua.ar">https://www.app.cua.ar</a>, <b>agregar CUA a la pantalla principal o al inicio, según el sistema operativo que tengas</b>, y ya podés comenzar a gestionar tus alquileres. ¡Instalación rápida y fácil!</p>
     <p>¡Cuando quieras utilizarla te aparecerá como una aplicación más en tu dispositivo!</p>
     <a class="btn btn-p" href="https://app.cua.ar">Ir a CUA</a>
   </div>
@@ -336,6 +358,9 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .ans p{margin:.4em 0}
 .ans ol{margin:.3em 0;padding-left:1.3em}
 .ans h4{margin:.8em 0 .2em;font-size:14px}
+.faq .mas{text-align:center;margin-top:24px}
+.faq .mas a{color:var(--blue);font-weight:600;text-decoration:none}
+.faq .mas a:hover{text-decoration:underline}
 </style>
 <section class="faq" id="faq">
   <div class="sec-chip"><span class="chip">Preguntas</span></div>
@@ -359,95 +384,14 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
         <details><summary>¿Qué es un informe detallado?</summary><div class="ans">
           <p>Es un documento digital que puede solicitar un usuario registrado sobre el historial de otro usuario. El mismo se remite vía mail.</p>
         </div></details>
-        <details><summary>¿Cómo rescindir un CUA con otro usuario? (versión CUA 1.0)</summary><div class="ans">
-          <p>Para rescindir un CUA existen 2 formas, una en efectivo y otra por depósito o transferencia, cada una consta de 3 pasos:</p>
-          <h4>Por transferencia o depósito bancario</h4>
-          <ol>
-            <li>La parte que desea rescindir debe ingresar a “Denuncias” y luego “iniciar denuncia”; en Motivo seleccionar “rescindir CUA” y subir foto de la Cláusula de rescisión del contrato si lo hubiere (para el caso que NO se hubiere subido foto del contrato cuando se emitió el CUA).</li>
-            <li>El sistema notificará a la otra parte y ésta deberá presionar en “Comentar” e ingresar CBU y/o alias, titular, DNI, CUIT/CUIL de la cuenta donde desea recibir el pago y el monto de la cláusula de rescisión y luego presionar “Enviar”.</li>
-            <li>El sistema notificará a quien inició la rescisión; éste debe presionar “comentar” y subir comprobante de depósito/transferencia del monto en la cuenta indicada y luego en la misma acción presionar “accionar” y seleccionar “Solicitar intervención de CUA”.</li>
-          </ol>
-          <h4>En efectivo</h4>
-          <p>CUA no recomienda esta modalidad ya que la Administración de CUA, ante el eventual caso de mala fe y argumentación de falsedad del recibo en su firma o en su monto, no podrá remediar el caso y una de las partes saldrá perjudicada.</p>
-          <p>Para el caso que las partes lo hagan en efectivo y recibo común:</p>
-          <ol>
-            <li>Ingresar al CUA, presionar botón “Denuncias”, luego presionar “iniciar denuncia”; en “Motivo” seleccionar “rescindir CUA”, en descripción del problema escribir “forma de pago en Efectivo y recibo X” y subir foto de la cláusula de rescisión del contrato si lo hubiera.</li>
-            <li>El sistema notificará a la otra parte; ésta debe ir a “Denuncias”, presionar “Comentar” y escribir “acepto pago en efectivo por el monto de … (ingresar monto de la Cláusula de rescisión)” y presionar “enviar”.</li>
-            <li>El sistema notificará a la parte que inició la rescisión con los datos del paso 2; acto seguido deberá subir el Recibo X firmado por la contraparte, presionar el botón “Accionar” y seleccionar “solicitar intervención de CUA”.</li>
-          </ol>
-        </div></details>
-        <details><summary>¿Cómo rescindir un CUA con otro usuario? (versión CUA 2.0)</summary><div class="ans">
-          <p>Para rescindir un CUA hay dos formas, una en efectivo y otra por depósito o transferencia, cada una consta de 3 pasos:</p>
-          <h4>Por depósito o transferencia</h4>
-          <ol>
-            <li>Presionar botón “Rescindir”, seleccionar forma de pago “Depósito/transferencia” y subir foto de la cláusula de rescisión (solo en el caso que NO se hubiere subido foto del contrato cuando se emitió el CUA).</li>
-            <li>El sistema notificará a la otra parte y le solicitará CBU/alias, nombre, apellido, DNI, CUIT/CUIL del titular de la cuenta e ingresar monto de la Cláusula de Rescisión y presionar “Aceptar y enviar”.</li>
-            <li>El sistema notificará a la parte que inició la rescisión, y ésta deberá subir el comprobante de depósito/transferencia a la cuenta indicada en el paso 2 y presionar el botón “Enviar a Administración de CUA”.</li>
-          </ol>
-          <h4>En efectivo</h4>
-          <p>CUA no recomienda esta modalidad ya que la Administración de CUA, ante el eventual caso de mala fe y argumentación de falsedad del recibo en su firma o en su monto, no podrá remediar el caso y una de las partes saldrá perjudicada.</p>
-          <p>En el caso que las partes lo hagan en efectivo y recibo común:</p>
-          <ol>
-            <li>Ingresar al CUA, presionar botón “Rescindir”, seleccionar forma de pago en “Efectivo y recibo X” y subir foto de la cláusula de rescisión del contrato si lo hubiera.</li>
-            <li>El sistema alertará a la otra parte y solicitará ingresar el monto de la cláusula de rescisión y presionar “Aceptar y enviar”.</li>
-            <li>El sistema notificará a la parte que inició la rescisión con los datos del paso 2, y ésta deberá subir el Recibo X firmado por la contraparte y presionar el botón “Enviar a Administración de CUA”.</li>
-          </ol>
-        </div></details>
-        <details><summary>¿Qué es una Denuncia?</summary><div class="ans">
-          <p>Es una acción que permite intercambiar reclamos con la otra parte, creando un historial de cada reclamo. Por ese medio resolverás problemáticas y, en caso de no poder resolverlas, solicitarás la intervención de la Administración de CUA.</p>
-        </div></details>
-        <details><summary>¿Qué documentación debo suministrar al iniciar una denuncia?</summary><div class="ans">
-          <p>Deberás subir toda documentación o imagen necesaria para que, en el caso que no puedas resolver la situación con la otra parte, CUA pueda resolver la cuestión indicando los pasos a seguir; en caso omiso CUA dejará historial negativo y con deuda, si correspondiere, en los registros de CUA.</p>
-        </div></details>
-        <details><summary>¿Qué plazos tengo para iniciar una denuncia?</summary><div class="ans">
-          <p>Se puede iniciar en todo el ciclo de vida de un CUA hasta los 30 días posteriores a su culminación.</p>
-        </div></details>
-        <details><summary>¿Qué plazos tengo para subsanar una denuncia?</summary><div class="ans">
-          <p>Tienes 60 días para subsanar una denuncia. Luego de los 30 días, si es una denuncia con monto determinado, podría tener recargos.</p>
-        </div></details>
-        <details><summary>¿Qué pasa si subsano dentro de los 60 días?</summary><div class="ans">
-          <p>Si regularizás la situación dentro de los 60 días esto evitará que se genere todo tipo de historial negativo dentro de tu registro. ¡RECOMENDAMOS CUIDAR TU HISTORIAL!</p>
-        </div></details>
-        <details><summary>¿Qué pasa si NO subsano dentro de los 60 días?</summary><div class="ans">
-          <p>La primera es si tenías que subsanar una situación o abonar una suma de dinero y cumpliste con la misma después de los 60 días; en este caso en el registro aparecerá lo sucedido e informará que cumpliste (sugerimos subsanar antes de los 60 días). Ahora, ante la segunda situación, una denuncia con más de 60 días y sin registro de cumplimiento de la misma genera historial negativo y con deuda en el caso que correspondiere, afectando tu capacidad de volver a contratar un alquiler y generando día a día un costo más elevado para que en el historial se visualice que cumpliste con tu obligación. Este historial aparecerá para tu próximo alquiler y contendrá todos los detalles de lo acontecido. EVITE esta situación.</p>
-        </div></details>
-        <details><summary>¿Puedo solicitar la baja del usuario?</summary><div class="ans">
-          <p>Sí.</p>
-        </div></details>
-        <details><summary>Si solicito la baja de un usuario, ¿mi historial desaparece?</summary><div class="ans">
-          <p>NO, el historial generado por Ud. nunca se dará de baja, siempre será visible para los usuarios que lo soliciten, aunque Ud. haga la baja. CUIDE su historial.</p>
-        </div></details>
-        <details><summary>¿Cómo pruebo que aboné, subsané o cumplí con una denuncia activa?</summary><div class="ans">
-          <p>Ingrese al CUA que contiene la denuncia a través del botón “denuncias”, seleccione la misma y presione “Comentar”. Allí ingrese su comentario y suba la documentación que acredite su cumplimiento.</p>
-        </div></details>
-        <details><summary>Si inicié una denuncia y la contraparte me cumplió, ¿cómo doy de baja la denuncia?</summary><div class="ans">
-          <p>Ingresa al CUA que contiene la denuncia a través del botón “denuncias”, luego presiona “Accionar” y termina presionando “Marcar como resuelta” o “Cancelar denuncia”.</p>
-        </div></details>
-        <details><summary>¿Qué hago si cumplí con lo requerido en la denuncia y el denunciante no hace la baja de la denuncia?</summary><div class="ans">
-          <p>Primero asegúrate de haber seguido los pasos de la pregunta “¿Cómo pruebo que aboné, subsané o cumplí con una denuncia activa?”.</p>
-          <p>Si ya hiciste este paso, presiona el botón “comentar” y escribí: “Quiero que marques como resuelta mi denuncia”; esto genera una notificación a la otra parte para que accione y marque como Resuelta la denuncia.</p>
-          <p>Si hiciste el paso anterior y aún no tuviste respuesta dentro de un tiempo prudente, ingresa a la denuncia y presiona “Solicitar intervención de CUA”. Aquí CUA puede multar a la parte que no accionó y registrar el hecho.</p>
-        </div></details>
-        <details><summary>¿Cuánto tiempo subsiste la denuncia en mi historial (prescripción) si no cumplo con la denuncia?</summary><div class="ans">
-          <p>La denuncia no prescribe, tu comportamiento quedará registrado de forma permanente.</p>
-        </div></details>
-        <details><summary>¿Qué hago si la denuncia es falsa?</summary><div class="ans">
-          <p>Revisa la documentación y/o imágenes que subió la parte iniciadora de la denuncia; en el caso que sea falsa ingresa a “Denuncias”, selecciona la denuncia y presiona “Comentar”, describí la falsedad de la denuncia, subí documentación o imágenes que lo respalden y presiona “solicitar la intervención de CUA”. Si comprobamos la falsedad de la denuncia la daremos de baja, y si comprobamos la falsedad de tu comentario seguirá activa.</p>
-          <p>Además, para la parte mal intencionada afectaremos el historial en forma negativa y aplicaremos multa.</p>
-        </div></details>
-        <details><summary>¿Puedo utilizar la información de CUA para un proceso judicial?</summary><div class="ans">
-          <p>La información de CUA es solo a los fines y objetivos de esta plataforma. Todas las denuncias, reclamos, contratos y demás interacciones relacionadas a la actividad de la plataforma NO pueden ser utilizadas en un proceso judicial. Todo lo que necesites denunciar, probar, cobrar y/o cualquier reclamo que necesites realizar judicialmente, deberás hacerlo por vía judicial en la forma y bajo los procedimientos que indican las leyes.</p>
-        </div></details>
         <details><summary>¿CUA suple la necesidad de un contrato?</summary><div class="ans">
           <p>NO. CUA refuerza y condiciona a la buena voluntad de las partes, orientando y mediando a las partes a un buen desarrollo del contrato. El contrato sigue siendo necesario. Pronto lo podrás hacer digitalmente en CUA y lo tendrás disponible en forma inmediata en tu smartphone.</p>
-        </div></details>
-        <details><summary>¿CUA es parte del contrato principal?</summary><div class="ans">
-          <p>No, CUA es un contrato de adhesión independiente que aceptás en los Términos y Condiciones. El contrato de alquiler y su contenido es independiente de CUA.</p>
         </div></details>
         <details><summary>¿CUA suple el trabajo inmobiliario?</summary><div class="ans">
           <p>NO, en absoluto. Por el contrario, CUA es una herramienta de ayuda para el Corredor Inmobiliario. Los Agentes inmobiliarios tendrán cada vez más beneficios dentro de la plataforma.</p>
         </div></details>
   </div>
+  <p class="mas"><a href="ayuda.html">Ver todas las preguntas: denuncias, rescisión, historial y cuenta →</a></p>
 </section>
 
 <style>
@@ -465,12 +409,22 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .hp{position:absolute;left:-5000px}
 .msg{text-align:center;font-size:14px;min-height:19px}
 .msg.ok{color:#127a3a}.msg.err{color:#b3261e}
-.news{color:var(--navy);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;text-align:center;padding:115px 16px 85px}
+.final{margin:110px 16px 0;padding:72px 24px;border-radius:32px;background:linear-gradient(135deg,var(--navy),#0f5fb8);color:#fff;text-align:center;max-width:1090px}
+@media (min-width:1122px){.final{margin-left:auto;margin-right:auto}}
+.final h2{color:#fff}
+.final p{color:#d6e2fa;margin:14px auto 28px;max-width:560px;font-size:18px;line-height:1.5}
+.btn-b{background:#fff;color:var(--navy);padding:0 30px;height:46px;border-color:#fff}.btn-b:hover{background:#eaf2ff}
+main{padding-bottom:96px}
 </style>
+<section class="final">
+  <h2>Empezá a construir tu historial hoy</h2>
+  <p>Registrate gratis, creá tu primer CUA y que cada alquiler sume a tu favor.</p>
+  <a class="btn btn-b" href="https://app.cua.ar">Registrate gratis</a>
+</section>
 <section class="contact" id="contacto">
   <div class="sec-chip"><span class="chip">Contacto</span></div>
   <h2>Contactate con nosotros</h2>
-  <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
+  <p class="sub">¿Tenés dudas o querés sumar CUA a tu inmobiliaria? Escribinos.</p>
   <form id="contact-form" novalidate>
     <label class="vh" for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" placeholder="Nombre" autocomplete="name" required maxlength="100">
     <label class="vh" for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="Email" autocomplete="email" required maxlength="150">
@@ -482,7 +436,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
 </section>
-<p class="news">¡Quédate atento a las novedades de nuevas funcionalidades de CUA!</p>
+
 </main>
 
 <style>
@@ -490,8 +444,7 @@ footer{background:var(--navy);color:#fff}
 .ft{max-width:700px;margin:0 auto;padding:53px 16px 56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;min-height:267px}
 .ft img{width:100px}
 .ft h4{font-size:14px;line-height:19px;font-weight:700;margin:0}
-.ft .redes{margin-top:31px}
-.ft .redes p{margin-top:12px;font-size:13px;color:#b8c0d8;border:1px dashed #f0a500;display:inline-block;padding:2px 6px}
+.ft .lema{margin-top:16px;font-size:14px;color:#c8cfe3}
 .ft ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
 .ft ul a{font-size:14px;line-height:19px;color:#c8cfe3;text-decoration:none}.ft ul a:hover{color:#fff}
 .ft .copy{grid-column:1/-1;font-size:12px;color:#b8c0d8;border-top:1px solid rgba(255,255,255,.15);padding-top:14px;margin-top:8px}
@@ -500,13 +453,15 @@ footer{background:var(--navy);color:#fff}
   <div class="ft">
     <div>
       <img src="assets/img/logo-cua-blanco.png" width="100" height="18" alt="CUA">
-      <div class="redes"><h4>Redes</h4><p>Pendiente: enlaces a redes</p></div>
+      <p class="lema">Sé tu propia garantía a la hora de alquilar.</p>
     </div>
     <div>
       <h4>Secciones</h4>
       <ul>
-        <li><a href="#que-es">Nosotros</a></li>
+        <li><a href="#que-es">Cómo funciona</a></li>
+        <li><a href="#para-quien">Para quién</a></li>
         <li><a href="#faq">Preguntas frecuentes</a></li>
+        <li><a href="ayuda.html">Centro de ayuda</a></li>
         <li><a href="#acceso">Cómo instalar CUA</a></li>
         <li><a href="#contacto">Contacto</a></li>
         <li><a href="terminos.html#terminos">Términos y condiciones</a></li>
@@ -555,7 +510,7 @@ form.addEventListener('submit',async e=>{
 @media (prefers-reduced-motion:no-preference){
   .hero h1{animation:entrar .9s cubic-bezier(.2,.7,.2,1) both}
   .hero .sub{animation:entrar .9s .15s cubic-bezier(.2,.7,.2,1) both}
-  .hero .btn{animation:entrar .9s .3s cubic-bezier(.2,.7,.2,1) both}
+  .hero .acciones,.hero .gratis{animation:entrar .9s .3s cubic-bezier(.2,.7,.2,1) both}
   .hero img{animation:aparecer 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
   @supports (animation-timeline:view()){
     /* "¿Qué nos permite CUA?": captura desde el costado; se mide sobre la fila y termina antes de quedar fija */
@@ -567,6 +522,7 @@ form.addEventListener('submit',async e=>{
     .hero img{animation:aparecer 1.1s .2s cubic-bezier(.2,.7,.2,1) both,flotar linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 600px}
     /* Bloques de "¿Qué es CUA?": entran desde los costados, alternados, con su captura adentro */
     .bento .t1,.bento .t3{animation:lado-izq linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .prob li,.conf li{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
     .bento .t2,.bento .t4{animation:lado-der linear both;animation-timeline:view();animation-range:entry 10% cover 38%}
     /* Instalación: los tres celulares llegan escalonados */
     .acc .art{view-timeline:--acc block}
@@ -598,6 +554,8 @@ form.addEventListener('submit',async e=>{
 .js-io .bento .t2:not(.in),.js-io .bento .t4:not(.in){opacity:0;transform:translateX(120px) rotate(5deg) scale(.9);filter:blur(5px)}
 .js-io .acc .art:not(.in) :is(.p1,.p2,.p3){opacity:0;transform:translateY(220px) rotate(-12deg) scale(.8)}
 .js-io .acc .p2{transition-delay:.15s}.js-io .acc .p3{transition-delay:.3s}
+.js-io .prob li,.js-io .conf li{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js-io .prob li:not(.in),.js-io .conf li:not(.in){opacity:0;transform:translateY(80px)}
 .js-io h2:not(.in){opacity:.15;transform:translateY(50px) scale(.9)}
 .js-io .acc h2:not(.in){opacity:1;transform:none}
 </style>
@@ -605,7 +563,7 @@ form.addEventListener('submit',async e=>{
 {
   if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-io');
-    const els=document.querySelectorAll('.row,.bento .t,.acc .art,h2');
+    const els=document.querySelectorAll('.row,.bento .t,.acc .art,h2,.prob li,.conf li');
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});
     els.forEach(e=>io.observe(e));
   }
