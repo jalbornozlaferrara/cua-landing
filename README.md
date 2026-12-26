@@ -20,3 +20,10 @@ Landing estática de una página basada en el boceto de Figma (archivo "CUA", p�
 ## Flujo de cambios
 Rama `main` = lo publicado. Cambios en ramas `feature/...` y merge tras revisión.
 Mensajes de commit en formato Conventional Commits (feat:, fix:, docs:, chore:).
+
+## Publicación (AWS)
+- Revisión: https://newlanding.cua.ar
+- Infraestructura: bucket S3 privado `cua-landing-web-788133988354` (sa-east-1) + CloudFront `EK1L4LXFDTGRM` (plan Free, US$0/mes) con OAC y certificado ACM.
+- Cada push a `main` dispara `.github/workflows/publicar.yml`: sube `index.html`, `terminos.html` y `assets/` e invalida la caché.
+- Autenticación por OIDC con el rol `CUA-GitHub-PublicarLanding` (sin claves guardadas; limitado a este repo y rama `main`).
+- `docs/`, `originales/` y `apps-script/` quedan en el repo pero **no** se publican.
