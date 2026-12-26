@@ -99,26 +99,7 @@ header.flota .logo span{display:none}
 .about h2{margin-bottom:24px}
 .about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
-.procw{position:relative;margin-top:64px;view-timeline:--proc block}
-.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;text-align:left}
-.procw .track,.procw .bar{position:absolute;top:23px;left:24px;right:calc((100% - 84px)/4 - 24px);height:3px;border-radius:3px}
-.procw .track{background:#dde6f6}
-.procw .bar{background:var(--navy);transform-origin:left center}
-.proc li{position:relative}
-.proc .dot{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:var(--navy);color:#fff;border:2px solid var(--navy)}
-.proc h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:18px 0 8px}
-.proc p{font-size:15px;line-height:1.55;color:var(--gray)}
-.proc .chip{margin-top:14px}
 .chip.ok{background:#e7f6ec;color:#1d6b38;border-color:#c6e8d1}
-@media (max-width:860px){
-  @keyframes llenar{from{transform:scaleY(0)}to{transform:scaleY(1)}}
-  .procw{margin-top:40px}
-  .proc{grid-template-columns:1fr;gap:32px}
-  .procw .track,.procw .bar{top:24px;bottom:24px;left:23px;right:auto;width:3px;height:auto;transform-origin:center top}
-  .proc li{padding-left:72px}
-  .proc .dot{position:absolute;left:0;top:0}
-  .proc h3{margin-top:10px}
-}
 .about .note{margin-top:40px;color:var(--gray)}
 .about .note b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.about .lead{font-size:16px;line-height:24px}}
@@ -587,13 +568,6 @@ form.addEventListener('submit',async e=>{
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
     /* Tarjetas */
     .card{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
-    .procw .bar{animation:llenar linear both;animation-timeline:--proc;animation-range:cover 20% cover 50%}
-    .proc .dot{animation:prender linear both;animation-timeline:--proc}
-    .proc li:nth-of-type(1) .dot{animation-range:cover 18% cover 22%}
-    .proc li:nth-of-type(2) .dot{animation-range:cover 28% cover 32%}
-    .proc li:nth-of-type(3) .dot{animation-range:cover 38% cover 42%}
-    .proc li:nth-of-type(4) .dot{animation-range:cover 47% cover 51%}
-    .proc li h3,.proc li p,.proc li .chip{animation:encender linear both;animation-timeline:--proc;animation-range:cover 15% cover 45%}
     /* Instalación: los tres celulares llegan escalonados */
     .acc .p1{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 0% cover 35%}
     .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
@@ -607,9 +581,6 @@ form.addEventListener('submit',async e=>{
 @keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
 @keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
-@keyframes llenar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes prender{from{background:#fff;color:#9aa6c4;border-color:#cfdaf0;transform:scale(.88)}to{background:var(--navy);color:#fff;border-color:var(--navy);transform:none}}
-@keyframes encender{from{filter:grayscale(1);opacity:.35}to{filter:none;opacity:1}}
 @keyframes tinta{from{color:#9aa6c4}to{color:var(--navy)}}
 @keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
 /* Alternativa sin scroll-driven animations */
