@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CUA · Certificado Único de Alquiler</title>
+<meta name="claude:search" content="Borrador de la landing de una página de CUA, Certificado Único de Alquiler. Presenta la plataforma, para quién es, beneficios, funcionalidades con capturas de la app, preguntas frecuentes desplegables y formulario de contacto. Estilo institucional azul marino y blanco, similar a la página de producto de una app inmobiliaria.">
 <meta name="description" content="CUA es la solución digital para la gestión de garantías inmobiliarias: certificados de alquiler, informes detallados y gestión de denuncias en un solo lugar.">
 <meta property="og:title" content="CUA · Certificado Único de Alquiler">
 <meta property="og:description" content="Sé tu propia garantía a la hora de alquilar.">
@@ -412,7 +413,7 @@ footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.15);padding-top:1
         <div><label for="f-tel">Teléfono <span style="font-weight:400">(opcional)</span></label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" maxlength="40"></div>
         <div><label for="f-msg">Mensaje</label><textarea id="f-msg" name="mensaje" required maxlength="3000"></textarea></div>
         <input class="hp" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label class="consent"><input type="checkbox" name="consentimiento" required>
+        <label class="consent"><input type="checkbox" id="f-consent" name="consentimiento" required>
           <span>Acepto que CUA use estos datos solo para responder mi consulta, según la <a href="#" class="todo" title="Pendiente: falta el texto de la política">Política de privacidad</a> (Ley 25.326).</span></label>
         <button class="btn btn-primary" type="submit">Enviar</button>
         <p class="form-msg" role="status" aria-live="polite"></p>
@@ -478,5 +479,6 @@ form.addEventListener('submit',async e=>{
   finally{btn.disabled=false}
 });
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
