@@ -31,7 +31,7 @@ jobs:
       - name: Armar carpeta del sitio (solo lo que se publica)
         run: |
           mkdir -p _sitio
-          cp index.html terminos.html _sitio/
+          cp index.html terminos.html ayuda.html _sitio/
           cp -r assets _sitio/
           find _sitio -type f | sort
 
@@ -46,7 +46,7 @@ jobs:
 
       - name: Subir páginas HTML (caché corta)
         run: |
-          for f in index.html terminos.html; do
+          for f in index.html terminos.html ayuda.html; do
             aws s3 cp "_sitio/$f" "s3://$BUCKET/$f" --content-type "text/html; charset=utf-8" --cache-control "public,max-age=300"
           done
 
