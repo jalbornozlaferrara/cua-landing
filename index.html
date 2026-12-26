@@ -123,18 +123,40 @@ header.flota .logo span{display:none}
 .about .note b{color:var(--ink);font-weight:600}
 @media (max-width:560px){.about .lead{font-size:16px;line-height:24px}}
 </style>
+<style>
+/* Opción C: frase e imagen fijas a la izquierda; los pasos pasan a la derecha y se encienden al llegar al centro */
+.fija{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:64px;text-align:left}
+.fija-izq{position:sticky;top:120px;align-self:start}
+.fija .frase{font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.fija .frase b{color:var(--blue)}
+.fija-izq img{max-height:340px;width:auto;margin-top:28px}
+.pasos{list-style:none;margin:0;padding:0}
+.pasos li{min-height:42vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;border-left:3px solid #dde6f6;padding:24px 0 24px 32px}
+.pasos .num{font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.08em}
+.pasos h3{font-size:clamp(22px,2.2vw,28px);line-height:1.25;font-weight:700;color:#000;margin:8px 0 10px}
+.pasos p{font-size:16px;line-height:1.6;color:var(--gray);max-width:440px}
+.pasos .chip{margin-top:16px}
+@media (max-width:800px){.fija{grid-template-columns:1fr;gap:24px;margin-top:40px}.fija-izq{position:static}.fija-izq img{max-height:240px}.pasos li{min-height:0}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .pasos li{animation:paso linear both;animation-timeline:view();animation-range:cover 25% cover 45%}
+}}
+@keyframes paso{from{opacity:.25;filter:grayscale(1);border-left-color:#dde6f6}to{opacity:1;filter:none;border-left-color:var(--navy)}}
+</style>
 <section class="about" id="que-es">
   <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
-  <div class="procw">
-  <span class="track" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span>
-  <ol class="proc">
-    <li><span class="dot" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></li>
-    <li><span class="dot" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></li>
-    <li><span class="dot" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></li>
-    <li><span class="dot" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></li>
-  </ol>
+  <div class="fija">
+    <div class="fija-izq">
+      <p class="frase">De la firma al próximo alquiler, <b>todo queda respaldado</b>.</p>
+      <img src="assets/img/certificados.webp" width="670" height="890" alt="Pantalla de un CUA aprobado en la app" loading="lazy">
+    </div>
+    <ol class="pasos">
+    <li><span class="num" aria-hidden="true">01</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></li>
+    <li><span class="num" aria-hidden="true">02</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></li>
+    <li><span class="num" aria-hidden="true">03</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></li>
+    <li><span class="num" aria-hidden="true">04</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></li>
+    </ol>
   </div>
   <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
@@ -601,7 +623,7 @@ form.addEventListener('submit',async e=>{
 {
   if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
     document.documentElement.classList.add('js-io');
-    const els=document.querySelectorAll('.row,.card,.proc li,.acc .art');
+    const els=document.querySelectorAll('.row,.card,.pasos li,.acc .art');
     els.forEach(e=>e.classList.add('rv'));
     const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
     els.forEach(e=>io.observe(e));
