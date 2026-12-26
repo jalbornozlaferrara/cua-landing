@@ -559,9 +559,9 @@ form.addEventListener('submit',async e=>{
     /* Capturas de "¿Qué nos permite CUA?": se acercan desde el costado y crecen */
     /* Se mide sobre la fila completa y termina antes de que quede fija arriba (si no, se congela a medio aparecer) */
     .row{view-timeline:--fila block}
-    .row .pic img{animation:acercar linear both;animation-timeline:--fila;animation-range:entry 0% entry 65%}
+    .row .pic img{animation:acercar linear both;animation-timeline:--fila;animation-range:entry 0px entry 300px}
     .row.r .pic img{animation-name:acercar-izq}
-    .row .txt{animation:subir linear both;animation-timeline:--fila;animation-range:entry 10% entry 70%}
+    .row .txt{animation:subir linear both;animation-timeline:--fila;animation-range:entry 40px entry 320px}
     /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
     .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
     /* Tarjetas */
