@@ -25,11 +25,13 @@ body{margin:0;font:16px/22px "Open Sans",system-ui,sans-serif;color:var(--ink);b
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
-h2{color:var(--navy);font-size:24px;line-height:33px;font-weight:700;text-align:center}
+h2{color:var(--navy);font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.015em;font-weight:700;text-align:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 30px;border-radius:6px;font:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--navy);transition:background .2s}
 .btn-p{background:var(--navy);color:#fff}.btn-p:hover{background:#0d2266}
 .btn-o{background:#fff;color:var(--navy);letter-spacing:.06em;font-size:15px}.btn-o:hover{background:var(--soft)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--navy);background:#e9f0fc;border:1px solid #d5e2f7;border-radius:999px;padding:5px 12px}
+.sec-chip{display:flex;justify-content:center;margin-bottom:16px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -37,7 +39,12 @@ h2{color:var(--navy);font-size:24px;line-height:33px;font-weight:700;text-align:
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <style>
-header{position:sticky;top:0;z-index:50;background:#fff}
+header{position:sticky;top:0;z-index:50;background:#fff;transition:background .3s}
+.hd{transition:height .3s,margin .3s,box-shadow .3s,background .3s,border-radius .3s,max-width .3s}
+header.flota{background:transparent}
+header.flota .hd{height:72px;margin-top:12px;max-width:1120px;border-radius:18px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 8px 30px rgba(19,44,125,.14);padding:0 24px}
+header.flota .logo span{display:none}
+@media (max-width:900px){header.flota .hd{margin:8px 8px 0;height:64px}}
 .hd{max-width:1090px;margin:0 auto;padding:0 16px;height:100px;display:flex;align-items:center;gap:35px}
 .logo{display:block;text-decoration:none;width:146px;flex:none}
 .logo img{width:146px}
@@ -72,9 +79,9 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <main id="main">
 <style>
-.hero{max-width:1020px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,445px);gap:40px;align-items:center}
-.hero h1{color:var(--navy);font-size:30px;line-height:41px;font-weight:700;max-width:460px}
-.hero .sub{color:var(--blue);font-size:20px;line-height:27px;margin:14px 0 24px}
+.hero{max-width:1120px;margin:0 auto;padding:75px 16px 110px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,470px);gap:40px;align-items:center}
+.hero h1{color:var(--navy);font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.02em;font-weight:700;max-width:580px}
+.hero .sub{color:var(--blue);font-size:clamp(18px,1.8vw,22px);line-height:1.4;margin:18px 0 28px}
 .hero .btn{width:125px;padding:0}
 @media (max-width:800px){.hero{grid-template-columns:1fr;text-align:center;padding:32px 16px 56px}.hero h1{margin:0 auto}.hero img{max-width:380px;margin:0 auto}}
 </style>
@@ -90,42 +97,45 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 <style>
 .about{max-width:1090px;margin:0 auto;padding:0 16px 100px;text-align:center}
 .about h2{margin-bottom:24px}
-.about .lead{max-width:760px;margin:0 auto;font-size:18px;line-height:27px;color:var(--ink)}
+.about .lead{max-width:900px;margin:0 auto;font-size:clamp(22px,2.4vw,32px);line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
 .about .lead b{color:var(--navy)}
-.steps{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left}
-.steps li{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:24px 20px 26px}
-.steps svg{width:40px;height:40px;display:block}
-.steps h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:14px 0 8px}
-.steps p{font-size:14px;line-height:20px;color:var(--gray)}
+.chip.ok{background:#e7f6ec;color:#1d6b38;border-color:#c6e8d1}
 .about .note{margin-top:40px;color:var(--gray)}
 .about .note b{color:var(--ink);font-weight:600}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}.about .lead{font-size:16px;line-height:24px}}
+@media (max-width:560px){.about .lead{font-size:16px;line-height:24px}}
+</style>
+<style>
+/* Opción B: grilla "bento" de 4 bloques de distinto tamaño */
+.bento{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a a b" "c d d";gap:20px;text-align:left}
+.bento .t{position:relative;overflow:hidden;background:#fff;box-shadow:var(--shadow);border-radius:28px;padding:28px;display:flex;gap:12px;min-height:300px}
+.bento .t1{grid-area:a}.bento .t2{grid-area:b;background:var(--navy);color:#fff}.bento .t3{grid-area:c;flex-direction:column}.bento .t4{grid-area:d}
+.bento .tx{flex:1 1 55%;display:flex;flex-direction:column;align-items:flex-start}
+.bento .num{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.bento .t2 .num{background:#fff;color:var(--navy)}
+.bento h3{font-size:22px;line-height:1.25;font-weight:700;color:#000;margin:16px 0 8px}
+.bento .t2 h3{color:#fff}
+.bento p{font-size:15px;line-height:1.55;color:var(--gray)}
+.bento .t2 p{color:#d6def3}
+.bento .chip{margin-top:auto}
+.bento .tx .chip{margin-top:16px}
+.bento img{flex:0 0 auto;width:auto;max-width:none;height:240px;align-self:flex-end;margin:0 -8px -28px 0}
+.bento .t3 img{height:170px;align-self:center;margin:8px 0 -28px}
+@media (max-width:800px){.bento{grid-template-columns:1fr;grid-template-areas:none;margin-top:36px}.bento .t{grid-area:auto;min-height:0;flex-direction:column}.bento img{align-self:center;height:200px;margin:8px 0 -28px}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .bento .t{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  .bento .t img{animation:asomar linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+}}
+@keyframes asomar{from{transform:translateY(60px) scale(.9);opacity:.2}to{transform:none;opacity:1}}
 </style>
 <section class="about" id="que-es">
+  <div class="sec-chip"><span class="chip">Cómo funciona</span></div>
   <h2>¿Qué es CUA?</h2>
   <p class="lead">El <b>Certificado Único de Alquiler</b> es un registro digital del acuerdo entre propietario e inquilino. Ordena la relación mientras dura el alquiler y se convierte en tu antecedente para el próximo, con <b>menos garantías</b>.</p>
-  <ol class="steps">
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M12 10v6"/></svg>
-      <h3>Se crea entre las partes</h3>
-      <p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9 20v-5h6v5"/></svg>
-      <h3>Todo queda registrado</h3>
-      <p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M12 8v3M12 13.5v.01"/></svg>
-      <h3>Reclamos con respaldo</h3>
-      <p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p>
-    </li>
-    <li>
-      <svg viewBox="0 0 24 24" fill="none" stroke="#0f7dd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
-      <h3>Tu historial te avala</h3>
-      <p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p>
-    </li>
+  <ol class="bento">
+    <li class="t t1"><div class="tx"><span class="num" aria-hidden="true">1</span><h3>Se crea entre las partes</h3><p>El propietario o la inmobiliaria inicia el CUA; el inquilino revisa sus datos y lo aprueba.</p><span class="chip ok">CUA aprobado</span></div><img src="assets/img/certificados.webp" width="670" height="890" alt="Pantalla de un CUA aprobado" loading="lazy"></li>
+    <li class="t t2"><div class="tx"><span class="num" aria-hidden="true">2</span><h3>Todo queda registrado</h3><p>Datos de las partes, del inmueble y su estado, y del acuerdo, en un solo lugar.</p><span class="chip">Casa en 25 de Mayo</span></div></li>
+    <li class="t t3"><div class="tx"><span class="num" aria-hidden="true">3</span><h3>Reclamos con respaldo</h3><p>Si algo falla, cualquiera de las partes inicia una denuncia con evidencia, y CUA puede mediar.</p><span class="chip ok">Resuelta a tiempo</span></div><img src="assets/img/denuncias.webp" width="820" height="860" alt="Pantalla de denuncias" loading="lazy"></li>
+    <li class="t t4"><div class="tx"><span class="num" aria-hidden="true">4</span><h3>Tu historial te avala</h3><p>Cada CUA queda en tu informe detallado y te ayuda a alquilar con menos garantías.</p><span class="chip">Informe detallado</span></div><img src="assets/img/informes.webp" width="790" height="900" alt="Pantalla de informe detallado" loading="lazy"></li>
   </ol>
   <p class="note">CUA <b>complementa</b> el contrato de alquiler y el trabajo de la inmobiliaria: no los reemplaza.</p>
 </section>
@@ -133,16 +143,17 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 <style>
 .who{background:var(--soft);padding:64px 16px 65px}
 .who .cards{max-width:993px;margin:63px auto 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:63px}
-.card{background:#fff;border-radius:10px;box-shadow:var(--shadow)}
+.card{background:#fff;border-radius:20px;box-shadow:var(--shadow)}
 .who .card{padding:20px 40px 32px;min-height:504px}
 .who .card img{height:160px;width:auto;margin:0 auto}
-.who h3{font-size:20px;line-height:27px;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
+.who h3{font-size:22px;line-height:1.3;font-weight:400;color:#000;text-align:center;margin:30px 0 16px}
 .who h3 b{font-weight:700}
 .who ul{margin:0;padding-left:16px;color:var(--gray)}
 .who li::marker{font-size:12px}
 @media (max-width:800px){.who .cards{grid-template-columns:1fr;gap:24px;margin-top:32px}.who .card{min-height:0;padding:20px 24px 28px}}
 </style>
 <section class="who" id="beneficios">
+  <div class="sec-chip"><span class="chip">Para quién</span></div>
   <h2>¿Para quién es CUA?</h2>
   <div class="cards">
     <article class="card">
@@ -178,13 +189,14 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .why .intro p{color:var(--gray)}
 .why .card{padding:19px 16px 24px;min-height:243px}
 .why .card img{width:44px;height:auto}
-.why h3{font-size:16px;line-height:22px;font-weight:700;color:#000;margin:11px 0 16px}
+.why h3{font-size:20px;line-height:1.3;font-weight:700;color:#000;margin:11px 0 16px}
 .why .card p{font-size:14px;line-height:19px;color:var(--gray)}
 .why .card b{font-weight:600;color:#4a4a4a}
 @media (max-width:700px){.why{grid-template-columns:1fr;padding-top:56px}.why .intro{padding:0;text-align:center}.why h2{text-align:center}.why .card{min-height:0}}
 </style>
 <section class="why">
   <div class="intro">
+    <div class="sec-chip"><span class="chip">Beneficios</span></div>
     <h2>¿Por qué elegir CUA?</h2>
     <p>¡Descubre más sobre la potencialidad de CUA!</p>
   </div>
@@ -211,51 +223,66 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 </section>
 
 <style>
-.feat{max-width:922px;margin:0 auto;padding:197px 16px 20px}
-.feat h2{font-size:20px;line-height:27px;margin-bottom:40px}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center;min-height:500px}
-.row h3{font-size:20px;line-height:27px;font-weight:400;color:var(--ink);margin-bottom:16px}
+.feat{max-width:1000px;margin:0 auto;padding:160px 16px 40px}
+.feat h2{margin-bottom:40px}
+/* Filas en blanco que se apilan al scrollear (sticky); la sombra superior marca la superposición */
+.row{position:sticky;top:96px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:center;min-height:520px;margin-bottom:24px;padding:24px 32px;background:#fff;border-radius:28px;box-shadow:0 -14px 28px -20px rgba(19,44,125,.22)}
+.row .txt .chip{margin-bottom:18px}
+.row h3{font-size:clamp(24px,2.4vw,32px);line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--navy);margin-bottom:16px}
 .row p{color:var(--gray)}
-.row img{width:100%;max-width:445px;margin:0 auto}
+.row .pic{display:flex;justify-content:center}
+.row img{width:100%;max-width:445px;height:auto}
 .row.r .txt{order:2;text-align:right}
-@media (max-width:800px){.feat{padding-top:72px}.row{grid-template-columns:1fr;min-height:0;gap:16px;margin-bottom:48px}.row.r .txt{order:0;text-align:left}.row img{max-width:360px}}
+.row:nth-child(1 of .row){top:96px}.row:nth-child(2 of .row){top:106px}.row:nth-child(3 of .row){top:116px}.row:nth-child(4 of .row){top:126px}.row:nth-child(5 of .row){top:136px}
+@media (max-width:860px){
+  .feat{padding-top:72px}
+  .row{position:static;grid-template-columns:1fr;min-height:0;padding:16px 8px;box-shadow:none;margin-bottom:40px}
+  .row.r .txt{order:0;text-align:left}
+  .row img{max-width:340px}
+}
 </style>
 <section class="feat">
+  <div class="sec-chip"><span class="chip">Funcionalidades</span></div>
   <h2>¿Qué nos permite CUA?</h2>
   <div class="row">
     <div class="txt">
+      <span class="chip">Informes</span>
       <h3>Emisión de informes detallados</h3>
       <p>Como propietario/gestor podrás conocer el historial del comportamiento de los futuros inquilinos, detallando las denuncias activas e incidentes, otorgando seguridad en el momento de alquilar.</p>
     </div>
-    <img src="assets/img/informes.webp" width="395" height="450" alt="Pantallas de solicitud de informe detallado" loading="lazy">
+    <div class="pic"><img src="assets/img/informes.webp" width="395" height="450" alt="Pantallas de solicitud de informe detallado" loading="lazy"></div>
   </div>
   <div class="row r">
     <div class="txt">
+      <span class="chip">Certificado</span>
       <h3>Generación de CUA</h3>
       <p>El <b>C</b>ertificado <b>Ú</b>nico de <b>A</b>lquiler es una herramienta que permite reforzar las relaciones entre inquilino-gestor-propietario, acompañando en el ciclo de vida completo del alquiler. El CUA otorga transparencia e integridad en el intercambio de información entre las partes, estableciendo validación del estado de la propiedad y contractuales, como también la posibilidad de accionar denuncias y agilizando la comunicación.</p>
     </div>
-    <img src="assets/img/certificados.webp" width="335" height="445" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy">
+    <div class="pic"><img src="assets/img/certificados.webp" width="335" height="445" alt="Pantalla de certificados CUA con el estado del certificado en curso" loading="lazy"></div>
   </div>
   <div class="row">
     <div class="txt">
+      <span class="chip">Denuncias</span>
       <h3>Gestión de denuncias</h3>
       <p>La existencia de CUAs activos otorga a las partes la posibilidad de iniciar reclamos/denuncias, a través del registro de evidencia objetiva sobre el estado de la propiedad antes, durante y después del alquiler. Asimismo, se podrá involucrar a la administración de CUA para mediar conflictos que requieran mayor nivel de análisis.</p>
     </div>
-    <img src="assets/img/denuncias.webp" width="410" height="430" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy">
+    <div class="pic"><img src="assets/img/denuncias.webp" width="410" height="430" alt="Pantallas del detalle de una denuncia por falta de pago" loading="lazy"></div>
   </div>
   <div class="row r">
     <div class="txt">
+      <span class="chip">Inmobiliarias</span>
       <h3>Delega la administración a las inmobiliarias</h3>
       <p>Como propietario podrás invitar a un gestor a que administre tus propiedades (casas, departamentos, comercios, campos, estacionamientos, etc.), las que luego se vincularán a los Certificados de Alquileres. También podrás editar datos de las propiedades de ser necesario, preservando la información histórica relacionada con los CUAs activos y vencidos.</p>
     </div>
-    <img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy">
+    <div class="pic"><img src="assets/img/delegar.webp" width="390" height="445" alt="Pantalla de detalle de propiedad con opción de invitar gestor" loading="lazy"></div>
   </div>
   <div class="row">
     <div class="txt">
+      <span class="chip">Avisos</span>
       <h3>Notificaciones</h3>
       <p>A través de notificaciones push y vía correo electrónico podrás conocer todas las novedades relacionadas con los estados de los CUAs y de las invitaciones, como así también avisos vinculados a reclamos, incidentes y denuncias.</p>
     </div>
-    <img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy">
+    <div class="pic"><img src="assets/img/notificaciones.webp" width="435" height="360" alt="Correo de invitación de CUA en una computadora" loading="lazy"></div>
   </div>
 </section>
 
@@ -273,7 +300,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 .acc .tabs{border-bottom:1px solid #dee2e6;height:51px}
 .acc .tab{display:inline-flex;align-items:center;justify-content:center;width:211px;height:51px;border-bottom:5px solid var(--navy);font-size:20px;line-height:30px;font-weight:600;color:#495057;padding-top:4px}
 .acc .k{color:var(--navy);font-size:12.8px;line-height:19.2px;font-weight:700;margin-top:29px}
-.acc h2{text-align:left;color:#483d3a;font-size:31.3px;line-height:37.5px;font-weight:400;margin-top:2px}
+.acc h2{text-align:left;color:#483d3a;font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:400;margin-top:2px}
 .acc h2 b{font-weight:700}
 .acc .tx p{color:#483d3a;line-height:24px;margin-top:25px}
 .acc .tx p+p{margin-top:16px}
@@ -283,17 +310,17 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 </style>
 <section class="acc" id="acceso">
   <div class="art" role="img" aria-label="Pasos en el celular: ingresar a app.cua.ar, elegir Agregar a inicio y abrir CUA como una aplicación más">
-    <img class="f f1" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
-    <img class="f f2" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
-    <img class="dt" src="assets/img/acceso/detalle.svg" width="12" height="17" alt="">
-    <img class="f f3" src="assets/img/acceso/marco-celular-3.webp" width="210" height="378" alt="">
-    <div class="scr s1"><img src="assets/img/acceso/paso-1-login.webp" width="426" height="922" alt="" loading="lazy"></div>
-    <div class="scr s2"><img src="assets/img/acceso/paso-2-agregar-inicio.webp" width="426" height="922" alt="" loading="lazy"></div>
-    <img class="s3" src="assets/img/acceso/paso-3-app-instalada.webp" width="426" height="922" alt="" loading="lazy">
+    <img class="f f1 p1" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="f f2 p2" src="assets/img/acceso/marco-celular.webp" width="216" height="378" alt="">
+    <img class="dt p2" src="assets/img/acceso/detalle.svg" width="12" height="17" alt="">
+    <img class="f f3 p3" src="assets/img/acceso/marco-celular-3.webp" width="210" height="378" alt="">
+    <div class="scr s1 p1"><img src="assets/img/acceso/paso-1-login.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <div class="scr s2 p2"><img src="assets/img/acceso/paso-2-agregar-inicio.webp" width="426" height="922" alt="" loading="lazy"></div>
+    <img class="s3 p3" src="assets/img/acceso/paso-3-app-instalada.webp" width="426" height="922" alt="" loading="lazy">
   </div>
   <div class="tx">
     <div class="tabs"><span class="tab">ANDROID&nbsp;&nbsp;/&nbsp;&nbsp;IOS</span></div>
-    <p class="k">INSTALACIÓN</p>
+    <p class="k"><span class="chip">Instalación</span></p>
     <h2>¿Cómo instalo acceso a <b>CUA</b>?</h2>
     <p>Para utilizar la aplicación sólo necesitas ingresar al link: <a href="https://app.cua.ar">https://www.app.cua.ar</a>, <b>agregar CUA a la pantalla principal o al inicio, dependiendo el sistema operativo que tengas</b> y ya podes comenzar a gestionar tus alquileres. ¡Instalación rápida y fácil!</p>
     <p>¡Cuando quieras utilizarla te aparecerá como una aplicación más en tu dispositivo!</p>
@@ -303,7 +330,7 @@ header{position:sticky;top:0;z-index:50;background:#fff}
 
 <style>
 .faq{max-width:852px;margin:0 auto;padding:90px 16px 0}
-.faq .list{margin-top:80px;border:1px solid #e6e6e6;border-radius:8px;overflow:hidden;background:#fff}
+.faq .list{margin-top:64px;border:1px solid #e6e6e6;border-radius:20px;overflow:hidden;background:#fff}
 details{border-top:2px solid #f0f0f0}
 details:first-child{border-top:0}
 summary{list-style:none;cursor:pointer;min-height:53px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 28px 8px 15px;font-size:14px;line-height:19px;color:var(--ink)}
@@ -316,6 +343,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .ans h4{margin:.8em 0 .2em;font-size:14px}
 </style>
 <section class="faq" id="faq">
+  <div class="sec-chip"><span class="chip">Preguntas</span></div>
   <h2>Preguntas frecuentes</h2>
   <div class="list">
         <details open><summary>¿Qué es un CUA?</summary><div class="ans">
@@ -430,7 +458,7 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 <style>
 .contact{max-width:546px;margin:0 auto;padding:110px 16px 0;text-align:center}
 .contact .sub{color:var(--gray);margin:30px 0 61px}
-.contact form{background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:10px 11px;display:grid;gap:10px;text-align:left}
+.contact form{background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:10px 11px;display:grid;gap:10px;text-align:left}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .contact input:not([type=checkbox]),.contact textarea{width:100%;height:36px;font:16px/22px "Open Sans",sans-serif;color:var(--ink);padding:6px 13px;border:1px solid #a9a9a9;border-radius:6px;background:#fff}
 .contact textarea{height:106px;resize:vertical}
@@ -442,9 +470,10 @@ details[open] summary::after{transform:rotate(180deg);background-color:var(--nav
 .hp{position:absolute;left:-5000px}
 .msg{text-align:center;font-size:14px;min-height:19px}
 .msg.ok{color:#127a3a}.msg.err{color:#b3261e}
-.news{color:var(--navy);font-weight:700;font-size:22px;line-height:30px;text-align:center;padding:115px 16px 85px}
+.news{color:var(--navy);font-weight:700;font-size:clamp(22px,2.4vw,30px);line-height:1.3;letter-spacing:-.01em;text-align:center;padding:115px 16px 85px}
 </style>
 <section class="contact" id="contacto">
+  <div class="sec-chip"><span class="chip">Contacto</span></div>
   <h2>Contactate con nosotros</h2>
   <p class="sub">Cualquier consulta que tengas, no dudes en escribirnos.</p>
   <form id="contact-form" novalidate>
@@ -499,6 +528,9 @@ const nav=document.querySelector('.hd'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}));
 document.getElementById('year').textContent=new Date().getFullYear();
+const hdr=document.querySelector('header');
+const flotar=()=>hdr.classList.toggle('flota',scrollY>40);
+addEventListener('scroll',flotar,{passive:true});flotar();
 
 // FORM_ENDPOINT: URL del Google Apps Script publicado (apps-script/Code.gs). Vacío = modo borrador.
 const FORM_ENDPOINT='';
@@ -519,6 +551,54 @@ form.addEventListener('submit',async e=>{
 }
 </script>
 
+<style>
+/* ===== Animaciones ligadas al scroll (rama feature/animaciones-scroll) =====
+   Navegadores con scroll-driven animations: la animación sigue al scroll (avanza y retrocede).
+   Resto: aparición suave una sola vez (IntersectionObserver, ver script).
+   Con "reducir movimiento" activado en el sistema no se anima nada. */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* Capturas de "¿Qué nos permite CUA?": se acercan desde el costado y crecen */
+    /* Se mide sobre la fila completa y termina antes de que quede fija arriba (si no, se congela a medio aparecer) */
+    .row{view-timeline:--fila block}
+    .row .pic img{animation:acercar linear both;animation-timeline:--fila;animation-range:entry 0px entry 300px}
+    .row.r .pic img{animation-name:acercar-izq}
+    .row .txt{animation:subir linear both;animation-timeline:--fila;animation-range:entry 40px entry 320px}
+    /* Portada: los celulares flotan hacia arriba al empezar a scrollear */
+    .hero img{animation:flotar linear both;animation-timeline:scroll(root);animation-range:0 600px}
+    /* Tarjetas */
+    .card{animation:subir linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+    /* Instalación: los tres celulares llegan escalonados */
+    .acc .p1{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 0% cover 35%}
+    .acc .p2{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 10% cover 42%}
+    .acc .p3{animation:llegar linear both;animation-timeline:--acc;animation-range:entry 20% cover 50%}
+    .acc .art{view-timeline:--acc block}
+    h2{animation:tinta linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .acc h2{animation:none}
+  }
+}
+@keyframes acercar{from{opacity:0;transform:translateX(90px) scale(.82) rotate(4deg)}to{opacity:1;transform:none}}
+@keyframes acercar-izq{from{opacity:0;transform:translateX(-90px) scale(.82) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes subir{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes flotar{to{transform:translateY(-60px) scale(1.04)}}
+@keyframes tinta{from{color:#9aa6c4}to{color:var(--navy)}}
+@keyframes llegar{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+/* Alternativa sin scroll-driven animations */
+.js-io .rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.js-io .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-io .rv{opacity:1;transform:none;transition:none}}
+</style>
+<script>
+{
+  if(!CSS.supports('animation-timeline','view()') && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.classList.add('js-io');
+    const els=document.querySelectorAll('.row,.card,.bento .t,.acc .art');
+    els.forEach(e=>e.classList.add('rv'));
+    const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
+    els.forEach(e=>io.observe(e));
+  }
+}
+</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
