@@ -29,3 +29,11 @@ Mensajes de commit en formato Conventional Commits (feat:, fix:, docs:, chore:).
 - Autenticación por OIDC con el rol `CUA-GitHub-PublicarLanding` (sin claves guardadas; limitado a este repo y rama `main`).
 - Acceso privado: newlanding.cua.ar pide usuario y contraseña mediante la CloudFront Function `cua-newlanding-acceso` (viewer-request, código en `infra/cloudfront-acceso.js` sin credenciales; la contraseña real solo está en la consola de AWS).
 - `docs/`, `originales/` y `apps-script/` quedan en el repo pero **no** se publican.
+
+## Demo en Cloudflare Pages
+
+La demo para mostrar se publica en Cloudflare Pages (fuera del AWS de CUA), conectada a este repo.
+
+- Comando de compilación: `bash infra/armar-sitio.sh` · Carpeta de salida: `_sitio`
+- Acceso con usuario y clave: `functions/_middleware.js`. Las credenciales se cargan en Cloudflare como variables cifradas `ACCESO_USUARIO` y `ACCESO_CLAVE`. Sin ellas el sitio queda cerrado.
+- `infra/_headers` agrega `X-Robots-Tag: noindex` (quitar al lanzar en cua.ar).

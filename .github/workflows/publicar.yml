@@ -29,11 +29,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Armar carpeta del sitio (solo lo que se publica)
-        run: |
-          mkdir -p _sitio
-          cp index.html terminos.html ayuda.html _sitio/
-          cp -r assets _sitio/
-          find _sitio -type f | sort
+        run: bash infra/armar-sitio.sh
 
       - name: Credenciales de AWS (OIDC)
         uses: aws-actions/configure-aws-credentials@v5
