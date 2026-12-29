@@ -13,7 +13,13 @@ Landing estática de una página basada en el boceto de Figma (archivo "CUA", p�
 - Enlaces a redes sociales
 - Logo CUA en SVG (hoy es texto)
 - Conectar el formulario: publicar `Code.gs` y completar `FORM_ENDPOINT`
-- **Al publicar en cua.ar:** quitar `<meta name="robots" content="noindex…">` de las 3 páginas y no copiar `functions/_middleware.js` (acceso con clave) al sitio de producción
+
+### Al migrar a cua.ar (si se aprueba la propuesta)
+- Publicar en S3 + CloudFront con **plan Free** y asociarle la zona DNS `cua.ar` (el plan cubre el DNS: costo mensual US$ 0, como dice la propuesta). Hoy `cua-ar-entrada` (E3KV1DKZKIXKL5) está en pago por uso y la zona se paga aparte (~US$ 0,50/mes).
+- Quitar `<meta name="robots" content="noindex…">` de las 3 páginas y `X-Robots-Tag` de `infra/_headers`.
+- No llevar a producción `functions/_middleware.js` (acceso con clave).
+- Recuperar el workflow de publicación desde el historial (ver sección "Publicación anterior en AWS") y adaptarlo a la nueva distribución.
+- Validar y recién después dar de baja el WordPress en Lightsail.
 
 ## Ver localmente
     python3 -m http.server 8000   # http://localhost:8000
