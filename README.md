@@ -13,7 +13,7 @@ Landing estática de una página basada en el boceto de Figma (archivo "CUA", p�
 - Enlaces a redes sociales
 - Logo CUA en SVG (hoy es texto)
 - Conectar el formulario: publicar `Code.gs` y completar `FORM_ENDPOINT`
-- **Al publicar en cua.ar:** quitar `<meta name="robots" content="noindex…">` de las 3 páginas y no asociar la función de acceso privado a la distribución de cua.ar
+- **Al publicar en cua.ar:** quitar `<meta name="robots" content="noindex…">` de las 3 páginas y no copiar `functions/_middleware.js` (acceso con clave) al sitio de producción
 
 ## Ver localmente
     python3 -m http.server 8000   # http://localhost:8000
@@ -22,13 +22,9 @@ Landing estática de una página basada en el boceto de Figma (archivo "CUA", p�
 Rama `main` = lo publicado. Cambios en ramas `feature/...` y merge tras revisión.
 Mensajes de commit en formato Conventional Commits (feat:, fix:, docs:, chore:).
 
-## Publicación (AWS)
-- Revisión: https://newlanding.cua.ar
-- Infraestructura: bucket S3 privado `cua-landing-web-788133988354` (sa-east-1) + CloudFront `EK1L4LXFDTGRM` (plan Free, US$0/mes) con OAC y certificado ACM.
-- Cada push a `main` dispara `.github/workflows/publicar.yml`: sube `index.html`, `terminos.html`, `ayuda.html` y `assets/` e invalida la caché.
-- Autenticación por OIDC con el rol `CUA-GitHub-PublicarLanding` (sin claves guardadas; limitado a este repo y rama `main`).
-- Acceso privado: newlanding.cua.ar pide usuario y contraseña mediante la CloudFront Function `cua-newlanding-acceso` (viewer-request, código en `infra/cloudfront-acceso.js` sin credenciales; la contraseña real solo está en la consola de AWS).
-- `docs/`, `originales/` y `apps-script/` quedan en el repo pero **no** se publican.
+## Publicación anterior en AWS (dada de baja)
+- Entre el 26 y el 29/12/2026 hubo una revisión en newlanding.cua.ar (S3 + CloudFront en la cuenta de CUA). Se dio de baja para no mostrar la demo desde la infraestructura del cliente.
+- Para recuperar el workflow de publicación y la función de acceso: `git show cf0aeba:.github/workflows/publicar.yml` y `git show cf0aeba:infra/cloudfront-acceso.js`.
 
 ## Demo en Cloudflare Pages
 

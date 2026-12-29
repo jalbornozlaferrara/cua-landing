@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Arma la carpeta _sitio con lo único que se publica (páginas + assets).
-# La usan Cloudflare Pages (comando de compilación) y el workflow de AWS.
+# La usa Cloudflare Pages como comando de compilación.
 set -euo pipefail
 rm -rf _sitio
 mkdir -p _sitio
